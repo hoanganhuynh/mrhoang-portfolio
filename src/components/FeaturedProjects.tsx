@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState, useEffect, useRef, useCallback, useLayoutEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import SectionWrapper, { FadeIn, SectionTitle } from "./SectionWrapper";
@@ -44,6 +44,8 @@ const projectLogos: Record<string, string> = {
   vinamilk: "/assets/logo partner two mode/mono/vinamilk.png",
   bcnv: "/assets/project logo/BCNV.png",
   "sacombank-vr": "/assets/project logo/Sacombank.png",
+  "sacombank-omni": "/assets/project logo/Sacombank.png",
+  oscar: "/assets/project logo/FPT.png",
   "cosmo-club": "/assets/logo partner two mode/mono/Cosmo.png",
 };
 
@@ -109,11 +111,11 @@ function MobileCarousel({ images, projectName }: { images: string[]; projectName
 
   return (
     <div
-      className="relative w-full aspect-[16/9] overflow-hidden bg-[#050505] touch-pan-y"
+      className="relative w-full overflow-hidden bg-[#050505] touch-pan-y"
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
     >
-      <AnimatePresence initial={false} custom={dir}>
+      <AnimatePresence initial={false} custom={dir} mode="wait">
         <motion.div
           key={current}
           custom={dir}
@@ -121,14 +123,15 @@ function MobileCarousel({ images, projectName }: { images: string[]; projectName
           animate={{ x: 0 }}
           exit={{ x: dir > 0 ? "-100%" : "100%" }}
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute inset-0"
+          className="relative w-full"
         >
           <Image
             src={images[current]}
             alt={`${projectName} ${current + 1}`}
-            fill
+            width={1600}
+            height={900}
             sizes="100vw"
-            className="object-cover"
+            className="h-auto w-full"
           />
         </motion.div>
       </AnimatePresence>
@@ -136,12 +139,7 @@ function MobileCarousel({ images, projectName }: { images: string[]; projectName
   );
 }
 
-/* ─── Infinite scroll image viewer ──────────────────────────────────────────
-   • current = unbounded virtual index (never wraps) → smooth loop, no jump
-   • Active image: opacity 100%, centered
-   • Adjacent images: opacity 30%, always pre-positioned above/below
-   • realIdx = ((current % n) + n) % n maps virtual → real image
-────────────────────────────────────────────────────────────────────────── */
+/* Full-width image viewer with natural height and vertical scrolling. */
 function ImageViewer({
   images,
   projectName,
@@ -156,23 +154,12 @@ function ImageViewer({
   const [current, setCurrent] = useState(0); // unbounded — grows forever
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-  const [dims, setDims] = useState({ cH: 0, imgH: 0 });
   const lastScrollTime = useRef(0);
-  const touchStartY = useRef(0);
   const n = images.length;
 
-  useLayoutEffect(() => {
-    const measure = () => {
-      const el = containerRef.current;
-      if (!el) return;
-      const { width, height } = el.getBoundingClientRect();
-      setDims({ cH: Math.round(height), imgH: Math.round(width * 9 / 16) });
-    };
-    measure();
-    const ro = new ResizeObserver(measure);
-    if (containerRef.current) ro.observe(containerRef.current);
-    return () => ro.disconnect();
-  }, []);
+  useEffect(() => {
+    containerRef.current?.scrollTo({ top: 0 });
+  }, [current]);
 
   useEffect(() => {
     if (!autoSlide) return;
@@ -193,33 +180,19 @@ function ImageViewer({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [selectedImage]);
 
-  const advance = useCallback((dir: 1 | -1) => {
-    const now = Date.now();
-    if (now - lastScrollTime.current < 550) return;
-    lastScrollTime.current = now;
-    setCurrent(i => i + dir); // unbounded — no modulo → no jump
-  }, []);
-
   const handleWheel = (e: React.WheelEvent) => {
     e.stopPropagation();
-    if (n <= 1) return;
-    advance(e.deltaY > 0 ? 1 : -1);
   };
 
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartY.current = e.touches[0].clientY;
-  };
-
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    const delta = touchStartY.current - e.changedTouches[0].clientY;
-    if (Math.abs(delta) > 40) advance(delta > 0 ? 1 : -1);
-  };
-
-  if (!n) return <div className="h-full bg-[#050505]" />;
-
-  const { cH, imgH } = dims;
-  const centerY = cH > 0 && imgH > 0 ? Math.round((cH - imgH) / 2) : 0;
-  const ready = imgH > 0 && cH > 0;
+  if (!n) {
+    return (
+      <div className="flex h-full items-center justify-center bg-[#050505] px-8 text-center">
+        <span className="font-mono text-[10px] tracking-[0.14em] uppercase text-white/35">
+          Project visuals coming soon
+        </span>
+      </div>
+    );
+  }
 
   // Real index of active image (for dot indicators)
   const realCurrent = ((current % n) + n) % n;
@@ -235,53 +208,26 @@ function ImageViewer({
 
   return (
     <div
-      ref={containerRef}
       onWheel={handleWheel}
-      onTouchStart={handleTouchStart}
-      onTouchEnd={handleTouchEnd}
       className="relative h-full select-none overflow-hidden bg-[#050505]"
     >
-      {/* Fallback before dimensions measured */}
-      {!ready && (
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="relative w-full aspect-[16/9]">
-            <Image src={images[0]} alt={projectName} fill priority sizes="50vw" className="object-cover" />
-          </div>
+      <div ref={containerRef} className="h-full overflow-y-auto overscroll-contain">
+        <div
+          onClick={() => {
+            if (enableLightbox) setSelectedImage(images[realCurrent]);
+          }}
+          className={enableLightbox ? "w-full cursor-zoom-in" : "w-full"}
+        >
+          <Image
+            src={images[realCurrent]}
+            alt={`${projectName} ${realCurrent + 1}`}
+            width={1600}
+            height={900}
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="h-auto w-full"
+          />
         </div>
-      )}
-
-      {/* 3 virtual slots — prev / current / next — always positioned, never jump */}
-      {ready && [current - 1, current, current + 1].map((vIdx) => {
-        const realIdx = ((vIdx % n) + n) % n;
-        const y = centerY + (vIdx - current) * imgH;
-        const opacity = vIdx === current ? 1 : 0.3;
-
-        return (
-          <motion.div
-            key={vIdx}
-            initial={false}
-            animate={{ y, opacity }}
-            transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
-            onClick={() => {
-              if (enableLightbox && vIdx === current) {
-                setSelectedImage(images[realIdx]);
-              }
-            }}
-            className={`absolute left-0 right-0 ${
-              enableLightbox && vIdx === current ? "cursor-zoom-in" : ""
-            }`}
-            style={{ top: 0, height: imgH }}
-          >
-            <Image
-              src={images[realIdx]}
-              alt={`${projectName} ${realIdx + 1}`}
-              fill
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover"
-            />
-          </motion.div>
-        );
-      })}
+      </div>
 
       {/* Vertical dot indicators — right edge */}
       {n > 1 && (
@@ -378,7 +324,7 @@ function MetaChips({ timeframe, role }: { timeframe?: string; role?: string }) {
 }
 
 function ProjectVisual({ project }: { project: Project }) {
-  const image = project.images[0];
+  const image = project.thumbnail ?? project.images[0];
 
   return (
     <div className="relative aspect-[16/9] w-full overflow-hidden bg-white/[0.025]">
@@ -398,9 +344,11 @@ function ProjectVisual({ project }: { project: Project }) {
         <span className="font-mono text-[9px] tracking-[0.12em] uppercase text-gold/75">
           {project.filterTag}
         </span>
-        <span className="font-mono text-[9px] tracking-[0.12em] uppercase text-text-muted">
-          {project.timeframe}
-        </span>
+        {project.timeframe && (
+          <span className="font-mono text-[9px] tracking-[0.12em] uppercase text-text-muted">
+            {project.timeframe}
+          </span>
+        )}
       </div>
     </div>
   );
@@ -413,7 +361,7 @@ function ProjectCard({ project, featured = false }: { project: Project; featured
   const logoOffset =
     project.slug === "sacombank-vr"
       ? "translate-x-[10px]"
-      : project.slug === "ss-group" || project.slug === "fpt-techday" || project.slug === "emotico" || project.slug === "rav"
+      : project.slug === "ss-group" || project.slug === "fpt-techday" || project.slug === "oscar" || project.slug === "emotico" || project.slug === "rav"
         ? "-translate-x-4"
         : "";
 
@@ -438,7 +386,7 @@ function ProjectCard({ project, featured = false }: { project: Project; featured
 
         <div className={`${featured ? "lg:flex lg:flex-col lg:justify-center" : ""}`}>
           {logo && (
-            <div className="px-0 py-0">
+            <div className={project.slug === "sacombank-omni" ? "pl-3 py-0" : "px-0 py-0"}>
               <Image src={logo} alt={`${project.name} logo`} width={270} height={180} className={`max-h-[108px] w-auto object-contain opacity-85 transition duration-500 group-hover:opacity-100 group-hover:scale-105 ${logoOffset}`} />
             </div>
           )}
@@ -620,7 +568,7 @@ function AdditionalWorkCard({ data }: { data: AdditionalCardData }) {
         onClick={() => setShowModal(true)}
         className="group cursor-pointer w-[76vw] min-w-[76vw] snap-start overflow-hidden rounded-xl border border-line bg-surface transition-all duration-500 hover:-translate-y-1 hover:border-gold/20 hover:bg-surface-strong sm:w-auto sm:min-w-0"
       >
-        {previewImage && (
+        {previewImage ? (
           <div className="relative aspect-[16/9] overflow-hidden">
             <Image
               src={previewImage}
@@ -629,6 +577,13 @@ function AdditionalWorkCard({ data }: { data: AdditionalCardData }) {
               sizes="(min-width: 1024px) 25vw, 50vw"
               className="object-cover transition duration-700 group-hover:scale-[1.04]"
             />
+          </div>
+        ) : (
+          <div className="relative flex aspect-[16/9] items-center justify-center overflow-hidden bg-white/[0.025]">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(200,168,90,0.09),transparent_62%)]" />
+            <span className="relative font-mono text-[9px] tracking-[0.14em] uppercase text-gold/45">
+              Visuals coming soon
+            </span>
           </div>
         )}
         {data.logo && (
@@ -649,7 +604,9 @@ function AdditionalWorkCard({ data }: { data: AdditionalCardData }) {
           <h4 className="font-heading font-semibold text-[18px] text-text-primary tracking-tight">
             {data.name}
           </h4>
-          <span className="text-[13px] text-text-muted mt-2 block">{data.timeframe}</span>
+          {data.timeframe && (
+            <span className="text-[13px] text-text-muted mt-2 block">{data.timeframe}</span>
+          )}
           <button
             onClick={() => setShowModal(true)}
             className="mt-4 flex items-center gap-2 text-[13px] text-gold hover:text-gold/80 transition-colors group/btn"
@@ -782,7 +739,7 @@ function AdditionalWorkCard({ data }: { data: AdditionalCardData }) {
 }
 
 export default function FeaturedProjects() {
-  const featuredSlugs = ["ss-group", "rav", "emotico", "vinamilk"];
+  const featuredSlugs = ["ss-group", "rav", "emotico", "vinamilk", "sacombank-omni", "oscar"];
   const additionalSlugs = ["fpt-techday", "bcnv", "sacombank-vr", "cosmo-club"];
 
   const featuredProjects = featuredSlugs

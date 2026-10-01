@@ -38,14 +38,14 @@ const roles: Role[] = [
     title: "Head of Digital Design",
     org: "Sacombank",
     logo: "/assets/project logo/Sacombank.png",
-    focus: "Led digital design direction for banking experiences, shaping product journeys, interface standards, innovation concepts, and design system governance.",
+    focus: "Spearheaded digital design strategy and comprehensive O2O (Online-to-Offline) projects across diverse banking segments, including Retail, Corporate, and Priority Banking. Led the direction for banking experiences by shaping product journeys, interface standards, innovation concepts, and design system governance.",
   },
   {
     status: "Former",
     title: "Product Designer",
     org: "FPT Global Healthcare — Centre of Excellence",
     logo: "/assets/project logo/FPT.png",
-    focus: "Designed healthcare product experiences through UX research, journey definition, interface design, prototyping, and cross-functional product collaboration.",
+    focus: "Designed comprehensive product experiences across diverse global domains, spanning Singapore’s largest private healthcare system, a US/UK healthcare tech unicorn, and a US-based global energy corporation. Executed end-to-end solutions through UX research, journey definition, interface design, prototyping, and cross-functional collaboration.",
   },
 ];
 

@@ -4,13 +4,14 @@ export interface Project {
   category: string;
   filterTag: string;
   role: string;
-  timeframe: string;
+  timeframe?: string;
   team: string[];
   description: string;
   painPoint: string;
   pmContribution: string;
   outcomes: string[];
   techStack: string[];
+  thumbnail?: string;
   images: string[];
 }
 
@@ -303,6 +304,65 @@ export const projects: Project[] = [
       "Unity",
     ],
     images: ["/assets/projects/sacombank-vr/01.jpg"],
+  },
+  {
+    slug: "sacombank-omni",
+    thumbnail: "/assets/projects/Sacombank Omni.png",
+    name: "Sacombank Omni",
+    category: "Omnichannel Banking / O2O Experience",
+    filterTag: "Banking Innovation",
+    role: "Head of Digital Design",
+    team: [],
+    description:
+      "A digital banking experience that brings accounts, savings, loans, cards, and everyday payments into one workspace. A customizable dashboard connects financial overviews, pending payments, notifications, and quick actions within Sacombank’s broader O2O banking direction.",
+    painPoint:
+      "Customers need to understand multiple financial products, identify payments that need attention, and find the right action without navigating disconnected screens. The design challenge was to make dense financial information easy to scan while clearly communicating balances, product details, and restricted or expired account and card states.",
+    pmContribution:
+      "Led digital design strategy and O2O experience direction across Retail, Corporate, and Priority Banking. For Omni, shaped the dashboard hierarchy, product journeys, and interface standards around account overviews, flexible deposits, loan details, and card management, with reusable widget patterns and consistent interaction states supporting design system governance.",
+    outcomes: [
+      "A unified dashboard for financial products, notifications, and pending payments",
+      "Customizable widgets and quick access to common banking actions",
+      "Structured detail views for savings, loans, and cards",
+      "Explicit interface states for blocked accounts and expired cards",
+    ],
+    techStack: [],
+    images: [
+      "/assets/projects/sacombank omni/Dashboard.png",
+      "/assets/projects/sacombank omni/1. Dashboard.png",
+      "/assets/projects/sacombank omni/1.1. Flexible deposit action.png",
+      "/assets/projects/sacombank omni/3.1. Loan detail.png",
+      "/assets/projects/sacombank omni/4. Credit.png",
+      "/assets/projects/sacombank omni/4. Tooltip block account.png",
+      "/assets/projects/sacombank omni/8. Full widget.png",
+    ],
+  },
+  {
+    slug: "oscar",
+    thumbnail: "/assets/projects/Oscar.png",
+    name: "Oscar",
+    category: "Enterprise Sourcing & Risk Management / FPT",
+    filterTag: "Product Experience",
+    role: "Product Designer",
+    team: [],
+    description:
+      "An enterprise product experience for GE Vernova, delivered through FPT, covering sourcing workflows and engineering risk analysis. Oscar brings RFQ portfolios, supplier submissions, cost breakdowns, contracts, and FMEA risk workspaces into structured interfaces for complex operational decisions.",
+    painPoint:
+      "Sourcing teams need to track deadlines, supplier responses, evaluation stages, and pricing details across long workflows. Engineering teams also need to navigate component hierarchies and compare failure modes, causes, risk scores, and action status. The design challenge was to make these dense workspaces easier to navigate while keeping progress, priorities, and decision context visible.",
+    pmContribution:
+      "Designed product journeys and interfaces through UX research, journey definition, prototyping, and cross-functional collaboration. Structured dashboard priorities, RFQ lifecycle views, step-based supplier submissions, per-item cost breakdowns, and tree-to-list risk navigation. Integrated an AI copilot concept for sourcing guidance and review into the workflow.",
+    outcomes: [
+      "Dashboard views connecting RFQ performance, deadlines, and tasks awaiting action",
+      "RFQ lifecycle visibility from draft and publication through award and completion",
+      "Guided supplier submissions with completion states and item-level cost breakdowns",
+      "Engineering risk workspaces connecting component trees, failure modes, risk scores, and action status",
+      "An embedded AI copilot concept for sourcing assistance and completeness review",
+    ],
+    techStack: [],
+    images: [
+      "/assets/projects/oscar/Landing.png",
+      "/assets/projects/oscar/Landing 2.png",
+      "/assets/projects/oscar/View RFQ Detail.png",
+    ],
   },
   {
     slug: "cosmo-club",
