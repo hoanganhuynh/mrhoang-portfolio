@@ -215,3 +215,46 @@
   .content .workflow { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .colorBlock { height: 80px; }
 }
+
+/* Care journey and care-programme workflows (MyHealth360) */
+.careBoard { margin: 24px 0 32px; padding: 24px; border-radius: 16px; background: #fafbf9; color: #26313a; }
+.content .careBoard ul, .content .careBoard ol { list-style: none; padding: 0; margin: 0; }
+.content .careBoard li { margin: 0; padding: 0; }
+.content .careBoard h4 { margin: 12px 0 4px; color: #20292d; font-size: 16px; line-height: 1.45; }
+.content .careBoard h4.journeyPhase, .journeyPhase { display: inline-block; margin: 0; padding: 3px 10px; border-radius: 999px; background: #26343b; color: #fff; font: 12px/1.6 var(--font-mono); letter-spacing: .04em; }
+.journeyGrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.content .journeyCol { padding-left: 14px; border-left: 1px solid #e0e5e4; }
+.content .journeyCol:first-child { padding-left: 0; border-left: 0; }
+.careLabel { display: block; margin: 14px 0 8px; color: #68737c; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.content .careBoard .careResident { margin: 0 0 6px; padding: 8px 10px; border: 1px solid #d3b16f; border-radius: 8px; background: #f4dfb4; color: #3c321e; line-height: 1.5; }
+.content .careApp li { position: relative; padding: 3px 0 3px 14px; color: #4a555d; line-height: 1.5; }
+.content .careApp li::before { content: ""; position: absolute; left: 0; top: .8em; width: 6px; height: 6px; border-radius: 50%; background: #bd9550; }
+.careGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
+.content .careGrid ol { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.content .careGrid li { padding: 10px 12px; border: 1px solid; border-radius: 8px; line-height: 1.5; }
+.content .care_resident { background: #f4dfb4; border-color: #d3b16f; color: #3c321e; }
+.content .care_doctor { background: #e7edf1; border-color: #a9bac6; color: #24323c; }
+.content .care_decision { background: #d6ecfc; border-color: #4d9cc9; border-style: dashed; color: #193d55; }
+.newBadge { display: inline-block; margin-left: 8px; padding: 0 7px; border-radius: 999px; background: #8d6a28; color: #fff; font: 600 11px/1.7 var(--font-mono); letter-spacing: .04em; vertical-align: 2px; }
+.careLegend { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 16px 0 4px; font-size: 13px; }
+.careLegend span { display: inline-flex; align-items: center; gap: 8px; }
+.careLegend i { display: inline-block; width: 20px; height: 12px; border: 1px solid; border-radius: 3px; }
+.careLegend .newBadge { margin: 0; }
+.legendResident { background: #f4dfb4; border-color: #d3b16f; }
+.legendDoctor { background: #e7edf1; border-color: #a9bac6; }
+.careLegend .legendDecisionCare { background: #d6ecfc; border-color: #4d9cc9; border-style: dashed; }
+details.careBoard { margin: 12px 0; }
+details.careBoard summary { display: grid; gap: 4px; padding-right: 32px; position: relative; cursor: pointer; list-style: none; }
+details.careBoard summary::-webkit-details-marker { display: none; }
+details.careBoard summary::after { content: "+"; position: absolute; right: 0; top: 0; color: #8d6a28; font: 600 24px/1 var(--font-mono); }
+details.careBoard[open] summary::after { content: "−"; }
+details.careBoard summary > span { color: #20292d; font: 600 20px/1.4 var(--font-heading); }
+details.careBoard summary > small { color: #626d73; font-size: 14px; line-height: 1.6; }
+details.careBoard summary:focus-visible { outline: 2px solid #8d6a28; outline-offset: 6px; border-radius: 4px; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 760px) {
+  .careBoard { padding: 18px; }
+  .journeyGrid, .careGrid { grid-template-columns: minmax(0, 1fr); }
+  .content .journeyCol { padding: 14px 0 0; border-left: 0; border-top: 1px solid #e0e5e4; }
+  .content .journeyCol:first-child { padding-top: 0; border-top: 0; }
+}

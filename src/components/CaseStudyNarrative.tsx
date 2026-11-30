@@ -2,6 +2,7 @@ import { createElement, type CSSProperties, type ReactNode } from "react";
 import styles from "./case-study.module.css";
 import CaseStudyFlow from "./CaseStudyFlow";
 import CaseStudyEmpathy, { type EmpathyQuadrant } from "./CaseStudyEmpathy";
+import CaseStudyCareJourney from "./CaseStudyCareJourney";
 
 export type NarrativeNode = string | {
   tag: string;
@@ -22,6 +23,7 @@ function renderNode(node: NarrativeNode, key: number): ReactNode {
   if (typeof node === "string") return node;
   if (node.tag === "flowchart") return <CaseStudyFlow flowKey={node.flowKey!} key={key} />;
   if (node.tag === "empathy-map") return <CaseStudyEmpathy label={node.label!} quadrants={node.quadrants!} key={key} />;
+  if (node.tag === "care-journey") return <CaseStudyCareJourney key={key} />;
   if (node.tag === "palette") return <div className={styles.paletteGrid} key={key}>{node.children.map(renderNode)}</div>;
   if (node.tag === "color-swatch") {
     const colors = node.color?.match(/#[a-fA-F0-9]{3,8}\b/g) ?? [];
