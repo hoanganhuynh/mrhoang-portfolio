@@ -1,26 +1,27 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, JetBrains_Mono, Syne } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin", "vietnamese"],
-  weight: ["300", "400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-body",
+const williensCreative = localFont({
+  src: [
+    { path: "./fonts/williens/Williens-Regular.ttf", weight: "400", style: "normal" },
+    { path: "./fonts/williens/Williens-Bold.ttf", weight: "700", style: "normal" },
+    { path: "./fonts/williens/Williens-Italic.ttf", weight: "400", style: "italic" },
+    { path: "./fonts/williens/Williens-BoldItalic.ttf", weight: "700", style: "italic" },
+  ],
+  variable: "--font-williens-creative",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--font-mono",
-  display: "swap",
-});
-
-const syne = Syne({
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-heading",
+const williensSpace = localFont({
+  src: [
+    { path: "./fonts/williens/WilliensSpace-Regular.ttf", weight: "400", style: "normal" },
+    { path: "./fonts/williens/WilliensSpace-Medium.ttf", weight: "500", style: "normal" },
+    { path: "./fonts/williens/WilliensSpace-Bold.ttf", weight: "700", style: "normal" },
+    { path: "./fonts/williens/WilliensSpace-Italic.ttf", weight: "400", style: "italic" },
+    { path: "./fonts/williens/WilliensSpace-BoldItalic.ttf", weight: "700", style: "italic" },
+  ],
+  variable: "--font-williens-space",
   display: "swap",
 });
 
@@ -56,7 +57,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`dark ${plusJakartaSans.variable} ${jetbrainsMono.variable} ${syne.variable}`}>
+    <html lang="en" className={`dark ${williensCreative.variable} ${williensSpace.variable}`}>
       <body className="bg-bg text-text-primary antialiased">
         <a href="#main-content" className="skip-link">
           Skip to content

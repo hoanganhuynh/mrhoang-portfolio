@@ -1,0 +1,428 @@
+[
+  {
+    "id": "26",
+    "category": "ai",
+    "title": "The AI-Driven Product Designer",
+    "skills": [
+      "Artificial Intelligence for Design",
+      "Product Design",
+      "User Experience Design (UED)"
+    ],
+    "completedAt": "2026-10-20T09:37:00Z",
+    "durationMinutes": 92,
+    "certificateId": "398b21ff30c28ad4a8a811c36c62bfc4a78e3c9385ca591c6750cf26b099cc8e",
+    "pdf": "/certificates/linkedin/ai/26-the-ai-driven-product-designer.pdf",
+    "image": "/certificates/linkedin/ai/26-the-ai-driven-product-designer.jpg",
+    "imageWidth": 1200,
+    "imageHeight": 928
+  },
+  {
+    "id": "15",
+    "category": "ai",
+    "title": "Rapid Prototyping with Magic Patterns AI: From Idea to Interface",
+    "skills": [
+      "Prototyping",
+      "User Interface Prototyping",
+      "Magic Patterns AI"
+    ],
+    "completedAt": "2026-10-20T10:48:00Z",
+    "durationMinutes": 37,
+    "certificateId": "5e1b249003bd821d10055121cfdd52c61b14765c09ff5dc412a7de70e273cda6",
+    "pdf": "/certificates/linkedin/ai/15-rapid-prototyping-with-magic-patterns-ai-from-idea-to-interface.pdf",
+    "image": "/certificates/linkedin/ai/15-rapid-prototyping-with-magic-patterns-ai-from-idea-to-interface.jpg",
+    "imageWidth": 1200,
+    "imageHeight": 928
+  },
+  {
+    "id": "28",
+    "category": "ai",
+    "title": "Become a Generative AI Power Prompter and Content Designer",
+    "skills": [
+      "AI for Business",
+      "Generative AI Tools",
+      "Artificial Intelligence (AI)"
+    ],
+    "completedAt": "2026-10-20T09:27:00Z",
+    "durationMinutes": 74,
+    "certificateId": "bd715531e7ed7427ee434bcc478ae87ded2914aeec068c5f3184e9ba02ae836a",
+    "pdf": "/certificates/linkedin/ai/28-become-a-generative-ai-power-prompter-and-content-designer.pdf",
+    "image": "/certificates/linkedin/ai/28-become-a-generative-ai-power-prompter-and-content-designer.jpg",
+    "imageWidth": 1200,
+    "imageHeight": 928
+  },
+  {
+    "id": "22",
+    "category": "ai",
+    "title": "Data-Driven HR: AI-Powered People Analytics for Workforce Planning and Employee Experience",
+    "skills": [
+      "People Analytics",
+      "Strategic Human Resource Planning",
+      "Artificial Intelligence (AI)"
+    ],
+    "completedAt": "2026-10-20T09:58:00Z",
+    "durationMinutes": 90,
+    "certificateId": "9cdfdadb41a20909844c19ca3eebc4ec17661d23cf7c72e7e6c29676f107b0e1",
+    "pdf": "/certificates/linkedin/ai/22-data-driven-hr-ai-powered-people-analytics-for-workforce-planning-and-employee-experience.pdf",
+    "image": "/certificates/linkedin/ai/22-data-driven-hr-ai-powered-people-analytics-for-workforce-planning-and-employee-experience.jpg",
+    "imageWidth": 1200,
+    "imageHeight": 928
+  },
+  {
+    "id": "23",
+    "category": "uiux",
+    "title": "User Experience for Web Design",
+    "skills": [
+      "Web Design",
+      "User Experience (UX)"
+    ],
+    "completedAt": "2026-10-20T09:55:00Z",
+    "durationMinutes": 124,
+    "certificateId": "361c69de1eaf315b981e57afe840954e2df36904f46e16b33d95d79b9c5a57f5",
+    "pdf": "/certificates/linkedin/uiux/23-user-experience-for-web-design.pdf",
+    "image": "/certificates/linkedin/uiux/23-user-experience-for-web-design.jpg",
+    "imageWidth": 1200,
+    "imageHeight": 928
+  },
+  {
+    "id": "16",
+    "category": "uiux",
+    "title": "Interaction Design: Interface",
+    "skills": [
+      "Interaction Design"
+    ],
+    "completedAt": "2026-10-20T10:48:00Z",
+    "durationMinutes": 32,
+    "certificateId": "8e622f58e6ef2284dde3d6bf595c894fc233f365cfb8397767f2dc7ef2da3ed6",
+    "pdf": "/certificates/linkedin/uiux/16-interaction-design-interface.pdf",
+    "image": "/certificates/linkedin/uiux/16-interaction-design-interface.jpg",
+    "imageWidth": 1200,
+    "imageHeight": 928
+  },
+  {
+    "id": "17",
+    "category": "uiux",
+    "title": "UX Foundations: Analyzing User Data",
+    "skills": [
+      "Data Analysis",
+      "User Experience (UX)"
+    ],
+    "completedAt": "2026-10-20T10:46:00Z",
+    "durationMinutes": 27,
+    "certificateId": "48d8714e1848cf5d99d663f628c171ab543f14db59cf5d0c3e87f3095eaccc0d",
+    "pdf": "/certificates/linkedin/uiux/17-ux-foundations-analyzing-user-data.pdf",
+    "image": "/certificates/linkedin/uiux/17-ux-foundations-analyzing-user-data.jpg",
+    "imageWidth": 1200,
+    "imageHeight": 928
+  },
+  {
+    "id": "18",
+    "category": "uiux",
+    "title": "UX Design: 2 Analyzing User Data",
+    "skills": [
+      "User Analysis"
+    ],
+    "completedAt": "2026-10-20T10:45:00Z",
+    "durationMinutes": 30,
+    "certificateId": "18140a729a977c0e9610fe7f514a149cab26a9de9fd54317613522e399b0f3c7",
+    "pdf": "/certificates/linkedin/uiux/18-ux-design-2-analyzing-user-data.pdf",
+    "image": "/certificates/linkedin/uiux/18-ux-design-2-analyzing-user-data.jpg",
+    "imageWidth": 1200,
+    "imageHeight": 928
+  },
+  {
+    "id": "27",
+    "category": "uiux",
+    "title": "Simple Statistics for User Experience Projects",
+    "skills": [
+      "UX Research"
+    ],
+    "completedAt": "2026-10-20T09:30:00Z",
+    "durationMinutes": 105,
+    "certificateId": "42b75950de34208ca97dda3181332db8d0b3829558188b2a7011411c39d6e51f",
+    "pdf": "/certificates/linkedin/uiux/27-simple-statistics-for-user-experience-projects.pdf",
+    "image": "/certificates/linkedin/uiux/27-simple-statistics-for-user-experience-projects.jpg",
+    "imageWidth": 1200,
+    "imageHeight": 928
+  },
+  {
+    "id": "29",
+    "category": "uiux",
+    "title": "Mapping for User Experience Projects",
+    "skills": [
+      "User Experience (UX)"
+    ],
+    "completedAt": "2026-10-20T08:57:00Z",
+    "durationMinutes": 65,
+    "certificateId": "a561ac6ab08ea6219275cd687b2a5117329f4e728b39c6bc6b385a2d681c4a91",
+    "pdf": "/certificates/linkedin/uiux/29-mapping-for-user-experience-projects.pdf",
+    "image": "/certificates/linkedin/uiux/29-mapping-for-user-experience-projects.jpg",
+    "imageWidth": 1200,
+    "imageHeight": 928
+  },
+  {
+    "id": "31",
+    "category": "uiux",
+    "title": "Agile User Experience Design and Research",
+    "skills": [
+      "Agile Methodologies",
+      "UX Research"
+    ],
+    "completedAt": "2026-10-20T08:55:00Z",
+    "durationMinutes": 59,
+    "certificateId": "61069c0e0a33aa84a6cd83f6fe98dcc8f5d1d68cb58831c235674cc303eb8925",
+    "pdf": "/certificates/linkedin/uiux/31-agile-user-experience-design-and-research.pdf",
+    "image": "/certificates/linkedin/uiux/31-agile-user-experience-design-and-research.jpg",
+    "imageWidth": 1200,
+    "imageHeight": 928
+  },
+  {
+    "id": "9",
+    "category": "uiux",
+    "title": "Making User Experience Happen as a Team",
+    "skills": [
+      "User Experience Design (UED)"
+    ],
+    "completedAt": "2026-10-21T04:42:00Z",
+    "durationMinutes": 57,
+    "certificateId": "35c7e128e8ab989213133a2ff6f97f3936e72d9d670d01ac109a058e9a10fb7d",
+    "pdf": "/certificates/linkedin/uiux/09-making-user-experience-happen-as-a-team.pdf",
+    "image": "/certificates/linkedin/uiux/09-making-user-experience-happen-as-a-team.jpg",
+    "imageWidth": 1200,
+    "imageHeight": 928
+  },
+  {
+    "id": "20",
+    "category": "uiux",
+    "title": "Design Research: Enhancing the Designer-Client Relationship",
+    "skills": [
+      "Design Research"
+    ],
+    "completedAt": "2026-10-20T10:16:00Z",
+    "durationMinutes": 112,
+    "certificateId": "6ca7f668a0224fa3b94e4f1cb099e722b13cf82f7d028ccefe1dbbe400b0c4c3",
+    "pdf": "/certificates/linkedin/uiux/20-design-research-enhancing-the-designer-client-relationship.pdf",
+    "image": "/certificates/linkedin/uiux/20-design-research-enhancing-the-designer-client-relationship.jpg",
+    "imageWidth": 1200,
+    "imageHeight": 928
+  },
+  {
+    "id": "32",
+    "category": "uiux",
+    "title": "Getting Started in User Experience",
+    "skills": [
+      "User Experience (UX)"
+    ],
+    "completedAt": "2026-10-20T08:27:00Z",
+    "durationMinutes": 41,
+    "certificateId": "85ef1af4bb22cd153bbd64d462ad1e6dd1c2bf28e4cb7f3e86939368a8fce9c8",
+    "pdf": "/certificates/linkedin/uiux/32-getting-started-in-user-experience.pdf",
+    "image": "/certificates/linkedin/uiux/32-getting-started-in-user-experience.jpg",
+    "imageWidth": 1200,
+    "imageHeight": 928
+  },
+  {
+    "id": "12",
+    "category": "uiux",
+    "title": "Building and Mapping User Stories",
+    "skills": [
+      "User Story Mapping",
+      "User Story Development"
+    ],
+    "completedAt": "2026-10-20T11:22:00Z",
+    "durationMinutes": 35,
+    "certificateId": "d65e69cc3352bcb6e79c09fdaad55311194a1343bba58498d0354cb808bb5f4e",
+    "pdf": "/certificates/linkedin/uiux/12-building-and-mapping-user-stories.pdf",
+    "image": "/certificates/linkedin/uiux/12-building-and-mapping-user-stories.jpg",
+    "imageWidth": 1200,
+    "imageHeight": 928
+  },
+  {
+    "id": "14",
+    "category": "uiux",
+    "title": "A Beginner's Guide to Writing User Stories",
+    "skills": [
+      "User Story Development"
+    ],
+    "completedAt": "2026-10-20T10:52:00Z",
+    "durationMinutes": 43,
+    "certificateId": "bc4f74c1b22e8c85d5a51a43864725076b286182d27d03a71cc611e0042b3f02",
+    "pdf": "/certificates/linkedin/uiux/14-a-beginner-s-guide-to-writing-user-stories.pdf",
+    "image": "/certificates/linkedin/uiux/14-a-beginner-s-guide-to-writing-user-stories.jpg",
+    "imageWidth": 1200,
+    "imageHeight": 928
+  },
+  {
+    "id": "3",
+    "category": "uiux",
+    "title": "Design Thinking: How to Use Creative Problem-Solving for Better Design",
+    "skills": [
+      "Design Thinking",
+      "Creative Problem Solving"
+    ],
+    "completedAt": "2026-10-21T15:07:00Z",
+    "durationMinutes": 48,
+    "certificateId": "10813b8ab60bd1956e02f0843ff8928f411583b952642e7c7c50f18c473ecbd7",
+    "pdf": "/certificates/linkedin/uiux/03-design-thinking-how-to-use-creative-problem-solving-for-better-design.pdf",
+    "image": "/certificates/linkedin/uiux/03-design-thinking-how-to-use-creative-problem-solving-for-better-design.jpg",
+    "imageWidth": 1200,
+    "imageHeight": 928
+  },
+  {
+    "id": "6",
+    "category": "uiux",
+    "title": "Design Thinking: Design for New Experiences",
+    "skills": [
+      "Design Thinking"
+    ],
+    "completedAt": "2026-10-20T09:05:00Z",
+    "durationMinutes": 86,
+    "certificateId": "d814be75ae9a6d6a7f18f8b8a50d2f1866974c660bcda7f2b5ebee9de353f24b",
+    "pdf": "/certificates/linkedin/uiux/06-design-thinking-design-for-new-experiences.pdf",
+    "image": "/certificates/linkedin/uiux/06-design-thinking-design-for-new-experiences.jpg",
+    "imageWidth": 1200,
+    "imageHeight": 928
+  },
+  {
+    "id": "2",
+    "category": "uiux",
+    "title": "Design Thinking: Venture Design",
+    "skills": [
+      "Design Thinking"
+    ],
+    "completedAt": "2026-10-21T15:08:00Z",
+    "durationMinutes": 63,
+    "certificateId": "3f6a449246cb05521272a0b1145378b0ab4529ffb078d0ef5c054e31c8d9a90b",
+    "pdf": "/certificates/linkedin/uiux/02-design-thinking-venture-design.pdf",
+    "image": "/certificates/linkedin/uiux/02-design-thinking-venture-design.jpg",
+    "imageWidth": 1200,
+    "imageHeight": 928
+  },
+  {
+    "id": "4",
+    "category": "uiux",
+    "title": "Learning Graphic Design: Core Principles for Visual Design",
+    "skills": [
+      "Graphic Design",
+      "Visual Design"
+    ],
+    "completedAt": "2026-10-21T14:50:00Z",
+    "durationMinutes": 34,
+    "certificateId": "ace7371400a354c17cbc3ee59dc7cb61eacadb5f331c860f619f7cdd252f9d4f",
+    "pdf": "/certificates/linkedin/uiux/04-learning-graphic-design-core-principles-for-visual-design.pdf",
+    "image": "/certificates/linkedin/uiux/04-learning-graphic-design-core-principles-for-visual-design.jpg",
+    "imageWidth": 1200,
+    "imageHeight": 928
+  },
+  {
+    "id": "25",
+    "category": "uiux",
+    "title": "Creative Inspirations: Hot Studio, Experience Design",
+    "skills": [
+      "Interaction Design"
+    ],
+    "completedAt": "2026-10-20T09:44:00Z",
+    "durationMinutes": 62,
+    "certificateId": "a8313bfc1977a63c611b6ed4f9c463042228bb911f2021c986aa100082508a4b",
+    "pdf": "/certificates/linkedin/uiux/25-creative-inspirations-hot-studio-experience-design.pdf",
+    "image": "/certificates/linkedin/uiux/25-creative-inspirations-hot-studio-experience-design.jpg",
+    "imageWidth": 1200,
+    "imageHeight": 928
+  },
+  {
+    "id": "30",
+    "category": "uiux",
+    "title": "Freelancing and Consulting in User Experience",
+    "skills": [
+      "Freelancing",
+      "User Experience (UX)"
+    ],
+    "completedAt": "2026-10-20T08:51:00Z",
+    "durationMinutes": 53,
+    "certificateId": "922f70367b3c8c07dd0c5d5078f8152dd520d0f0d4c65db0d4212793b78cc82d",
+    "pdf": "/certificates/linkedin/uiux/30-freelancing-and-consulting-in-user-experience.pdf",
+    "image": "/certificates/linkedin/uiux/30-freelancing-and-consulting-in-user-experience.jpg",
+    "imageWidth": 1200,
+    "imageHeight": 928
+  },
+  {
+    "id": "7",
+    "category": "webapp",
+    "title": "Nest.js Developer Lab 2026: Build a Robust API with Authentication, Articles, and User Profiles",
+    "skills": [
+      "Web Development",
+      "Application Development",
+      "Application Programming Interfaces (API)"
+    ],
+    "completedAt": "2026-10-21T05:53:00Z",
+    "durationMinutes": 480,
+    "certificateId": "10b00ed623e135bc6fbc0fb8476fcc21c536ed1f473937e1f4e0d16fcada84ec",
+    "pdf": "/certificates/linkedin/webapp/07-nest-js-developer-lab-2026-build-a-robust-api-with-authentication-articles-and-user-profiles.pdf",
+    "image": "/certificates/linkedin/webapp/07-nest-js-developer-lab-2026-build-a-robust-api-with-authentication-articles-and-user-profiles.jpg",
+    "imageWidth": 1200,
+    "imageHeight": 928
+  },
+  {
+    "id": "13",
+    "category": "webapp",
+    "title": "Web Security: User Authentication and Access Control",
+    "skills": [
+      "Web Services Security",
+      "User Authentication",
+      "Access Control"
+    ],
+    "completedAt": "2026-10-20T11:13:00Z",
+    "durationMinutes": 65,
+    "certificateId": "04cb9fa32dde8046110fe73b3ca70bf665dfabce803d5125cce65f17722367a6",
+    "pdf": "/certificates/linkedin/webapp/13-web-security-user-authentication-and-access-control.pdf",
+    "image": "/certificates/linkedin/webapp/13-web-security-user-authentication-and-access-control.jpg",
+    "imageWidth": 1200,
+    "imageHeight": 928
+  },
+  {
+    "id": "5",
+    "category": "webapp",
+    "title": "Software Design: Code and Design Smells",
+    "skills": [
+      "Software Design"
+    ],
+    "completedAt": "2026-10-21T14:40:00Z",
+    "durationMinutes": 26,
+    "certificateId": "ee23dbe47027351b84cbf5295a5c51d653c651ea0c29d251a8a510f98475c78f",
+    "pdf": "/certificates/linkedin/webapp/05-software-design-code-and-design-smells.pdf",
+    "image": "/certificates/linkedin/webapp/05-software-design-code-and-design-smells.jpg",
+    "imageWidth": 1200,
+    "imageHeight": 928
+  },
+  {
+    "id": "21",
+    "category": "cxax",
+    "title": "Customer Experience (CX) Strategy: How to Design an Organizational Approach",
+    "skills": [
+      "Customer Experience Design",
+      "Customer Experience Management"
+    ],
+    "completedAt": "2026-10-20T10:04:00Z",
+    "durationMinutes": 66,
+    "certificateId": "2e6c1681a7236a2b6cfc4e5845b4a0a37959d48fbf1e726be067810f40a2d222",
+    "pdf": "/certificates/linkedin/cxax/21-customer-experience-cx-strategy-how-to-design-an-organizational-approach.pdf",
+    "image": "/certificates/linkedin/cxax/21-customer-experience-cx-strategy-how-to-design-an-organizational-approach.jpg",
+    "imageWidth": 1200,
+    "imageHeight": 928
+  },
+  {
+    "id": "24",
+    "category": "cxax",
+    "title": "Increase Customer Loyalty by Doing Agent Experience (AX) Right",
+    "skills": [
+      "Customer Loyalty",
+      "Customer Experience Management"
+    ],
+    "completedAt": "2026-10-20T09:51:00Z",
+    "durationMinutes": 47,
+    "certificateId": "06ff545e41478586f777e2c7bbf5375b48df845ed02b6dc863e59c2e89c728e5",
+    "pdf": "/certificates/linkedin/cxax/24-increase-customer-loyalty-by-doing-agent-experience-ax-right.pdf",
+    "image": "/certificates/linkedin/cxax/24-increase-customer-loyalty-by-doing-agent-experience-ax-right.jpg",
+    "imageWidth": 1200,
+    "imageHeight": 928
+  }
+]

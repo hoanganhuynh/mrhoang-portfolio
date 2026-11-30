@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useState, useEffect, useRef, useCallback } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { BriefcaseBusiness, GraduationCap, Menu, Phone, X } from "lucide-react";
 
@@ -13,6 +13,7 @@ const navItems = [
   { label: "Method", href: "#method" },
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
+  { label: "Certificates", href: "#certificates" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -22,13 +23,20 @@ interface NavigationProps {
 
 export default function Navigation({ mode }: NavigationProps) {
   const router = useRouter();
+  const pathname = usePathname();
+  const isProfilePage = pathname === "/hoang.nguyen/business";
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const pendingScrollCleanup = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     const onScroll = () => {
       setIsScrolled(window.scrollY > 100);
+      if (pathname.startsWith("/hoang.nguyen/business/projects/")) {
+        setActiveSection("projects");
+        return;
+      }
       const sections = navItems.map((item) => item.href.slice(1));
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = document.getElementById(sections[i]);
@@ -40,18 +48,64 @@ export default function Navigation({ mode }: NavigationProps) {
       setActiveSection("");
     };
     window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [pathname]);
 
-  const scrollTo = (href: string) => {
+  const scrollTo = useCallback((href: string) => {
     setMobileOpen(false);
+    pendingScrollCleanup.current?.();
+    if (mode === "academic" || !isProfilePage) {
+      router.push(`/hoang.nguyen/business${href}`, { scroll: false });
+      return;
+    }
+    const target = document.getElementById(href.slice(1));
+    if (!target) return;
+    const precedingSections = Array.from(document.querySelectorAll<HTMLElement>("[data-lazy-section]"))
+      .filter((section) => section === target || Boolean(section.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING));
+    let frame: number | null = null;
+    let cancelled = false;
+    const observer = new MutationObserver(scrollWhenReady);
+    function scrollWhenReady() {
+      if (!precedingSections.every((section) => section.querySelector(":scope > section"))) return;
+      observer.disconnect();
+      frame = window.requestAnimationFrame(() => {
+        frame = window.requestAnimationFrame(() => {
+          // Flush layout after lazy content mounts so all font faces are
+          // requested before measuring a destination with custom typography.
+          target?.getBoundingClientRect();
+          void document.fonts.ready.then(() => {
+            if (cancelled) return;
+            frame = window.requestAnimationFrame(() => {
+              target?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+              frame = null;
+            });
+          });
+        });
+      });
+    }
+    pendingScrollCleanup.current = () => {
+      cancelled = true;
+      observer.disconnect();
+      if (frame !== null) window.cancelAnimationFrame(frame);
+    };
+    observer.observe(document.getElementById("main-content") ?? document.body, { childList: true, subtree: true });
     window.dispatchEvent(
       new CustomEvent("lazy-section-request", { detail: href.slice(1) })
     );
-    window.setTimeout(() => {
-      document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
-    }, 80);
-  };
+    scrollWhenReady();
+  }, [mode, router, isProfilePage]);
+
+  useEffect(() => {
+    const hash = window.location.hash;
+    const frame = mode === "business" && isProfilePage && navItems.some((item) => item.href === hash)
+      ? window.requestAnimationFrame(() => scrollTo(hash))
+      : null;
+    return () => {
+      if (frame !== null) window.cancelAnimationFrame(frame);
+      pendingScrollCleanup.current?.();
+    };
+  }, [mode, isProfilePage, scrollTo]);
 
   const switchMode = (nextMode: Mode) => {
     setMobileOpen(false);
@@ -81,9 +135,13 @@ export default function Navigation({ mode }: NavigationProps) {
             {/* Logo + Desktop nav items grouped */}
             <div className="flex items-center gap-6">
               <a
-                href="#top"
+                href={isProfilePage ? "#top" : "/hoang.nguyen/business"}
                 onClick={(e) => {
                   e.preventDefault();
+                  if (!isProfilePage) {
+                    router.push("/hoang.nguyen/business");
+                    return;
+                  }
                   window.scrollTo({ top: 0, behavior: "smooth" });
                 }}
                 className="relative z-10 flex items-center shrink-0"
@@ -98,12 +156,12 @@ export default function Navigation({ mode }: NavigationProps) {
                 />
               </a>
 
-              <div className="hidden md:flex items-center gap-1 rounded-full px-1.5 py-1.5 transition-all duration-500">
+              <div className="hidden xl:flex items-center gap-1 rounded-full px-1.5 py-1.5 transition-all duration-500">
                 {navItems.map((item) => (
                   <button
                     key={item.href}
                     onClick={() => scrollTo(item.href)}
-                    className={`relative px-4 py-1.5 rounded-full font-mono text-[16px] tracking-[0.02em] uppercase transition-all duration-300 ${
+                    className={`relative px-2.5 py-2 rounded-full font-mono text-[13px] tracking-[0.02em] uppercase transition-all duration-300 ${
                       activeSection === item.href.slice(1)
                         ? "text-gold"
                         : "text-text-muted hover:text-text-primary"
@@ -117,7 +175,7 @@ export default function Navigation({ mode }: NavigationProps) {
 
 
             {/* Desktop right side: call button */}
-            <div className="hidden md:flex items-center gap-3">
+            <div className="hidden xl:flex items-center gap-3">
               <div className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] p-1">
                 <button
                   onClick={() => switchMode("business")}
@@ -154,7 +212,7 @@ export default function Navigation({ mode }: NavigationProps) {
             </div>
 
             {/* Mobile right side: call + menu */}
-            <div className="flex items-center gap-2 md:hidden">
+            <div className="flex items-center gap-2 xl:hidden">
               <a
                 href="tel:0929822369"
                 className="flex items-center gap-1.5 font-mono text-[10px] tracking-[0.08em] uppercase px-3 py-2 rounded-full border border-gold/25 bg-gold/10 text-gold"
@@ -182,7 +240,7 @@ export default function Navigation({ mode }: NavigationProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.15 }}
-            className="fixed inset-0 z-40 bg-bg/98 backdrop-blur-lg pt-24 px-8 md:hidden"
+            className="fixed inset-0 z-40 overflow-y-auto bg-bg/98 backdrop-blur-lg px-8 pt-24 pb-8 xl:hidden"
           >
             <div className="flex flex-col gap-1 pt-8">
               <div className={`mb-6 grid grid-cols-2 gap-2 rounded-full border p-1 ${mode === "academic" ? "border-black/10 bg-white/90" : "border-white/10 bg-white/[0.04]"}`}>

@@ -1,3 +1,5 @@
+import { caseStudyProjects } from "./caseStudies";
+
 export interface Project {
   slug: string;
   name: string;
@@ -13,6 +15,12 @@ export interface Project {
   techStack: string[];
   thumbnail?: string;
   images: string[];
+  caseStudyHref?: string;
+  caseStudy?: {
+    note: string;
+    decisions: { title: string; detail: string }[];
+    measurements: string[];
+  };
 }
 
 export const projects: Project[] = [
@@ -336,34 +344,7 @@ export const projects: Project[] = [
       "/assets/projects/sacombank omni/8. Full widget.png",
     ],
   },
-  {
-    slug: "oscar",
-    thumbnail: "/assets/projects/Oscar.png",
-    name: "Oscar",
-    category: "Enterprise Sourcing & Risk Management / FPT",
-    filterTag: "Product Experience",
-    role: "Product Designer",
-    team: [],
-    description:
-      "An enterprise product experience for GE Vernova, delivered through FPT, covering sourcing workflows and engineering risk analysis. Oscar brings RFQ portfolios, supplier submissions, cost breakdowns, contracts, and FMEA risk workspaces into structured interfaces for complex operational decisions.",
-    painPoint:
-      "Sourcing teams need to track deadlines, supplier responses, evaluation stages, and pricing details across long workflows. Engineering teams also need to navigate component hierarchies and compare failure modes, causes, risk scores, and action status. The design challenge was to make these dense workspaces easier to navigate while keeping progress, priorities, and decision context visible.",
-    pmContribution:
-      "Designed product journeys and interfaces through UX research, journey definition, prototyping, and cross-functional collaboration. Structured dashboard priorities, RFQ lifecycle views, step-based supplier submissions, per-item cost breakdowns, and tree-to-list risk navigation. Integrated an AI copilot concept for sourcing guidance and review into the workflow.",
-    outcomes: [
-      "Dashboard views connecting RFQ performance, deadlines, and tasks awaiting action",
-      "RFQ lifecycle visibility from draft and publication through award and completion",
-      "Guided supplier submissions with completion states and item-level cost breakdowns",
-      "Engineering risk workspaces connecting component trees, failure modes, risk scores, and action status",
-      "An embedded AI copilot concept for sourcing assistance and completeness review",
-    ],
-    techStack: [],
-    images: [
-      "/assets/projects/oscar/Landing.png",
-      "/assets/projects/oscar/Landing 2.png",
-      "/assets/projects/oscar/View RFQ Detail.png",
-    ],
-  },
+  ...caseStudyProjects,
   {
     slug: "cosmo-club",
     name: "COSMO Club",

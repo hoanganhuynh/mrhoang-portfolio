@@ -22,7 +22,10 @@ export default function LazyMount({
 
     const onSectionRequest = (event: Event) => {
       const requestedId = (event as CustomEvent<string>).detail;
-      if (requestedId === id) {
+      const target = document.getElementById(requestedId);
+      // A section jump must resolve earlier placeholders before measuring the
+      // destination; otherwise their changing heights move it during scrolling.
+      if (requestedId === id || (target && (node.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING))) {
         setMounted(true);
       }
     };
@@ -47,7 +50,7 @@ export default function LazyMount({
   }, [id, mounted]);
 
   return (
-    <div id={id} ref={ref} style={!mounted ? { minHeight } : undefined}>
+    <div id={id} ref={ref} data-lazy-section style={!mounted ? { minHeight } : undefined}>
       {mounted ? children : null}
     </div>
   );

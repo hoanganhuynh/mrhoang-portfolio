@@ -12,9 +12,9 @@
   --color-gold-dim: rgba(200, 168, 90, 0.08);
   --color-line: rgba(255, 255, 255, 0.08);
   --color-line-strong: rgba(255, 255, 255, 0.12);
-  --font-heading: 'Syne', sans-serif;
-  --font-body: 'Plus Jakarta Sans', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-heading: var(--font-williens-creative), sans-serif;
+  --font-body: var(--font-williens-space), sans-serif;
+  --font-mono: var(--font-williens-space), sans-serif;
 }
 
 /* ── Academic light mode ── */

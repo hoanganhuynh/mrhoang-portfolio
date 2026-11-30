@@ -1,12 +1,41 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import PhoneFrame from "./PhoneFrame";
+import caseStudyScreens from "@/data/caseStudyScreens.json";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import SectionWrapper, { FadeIn, SectionTitle } from "./SectionWrapper";
 import { projects, additionalProjects, type Project } from "@/data/projects";
 import { ArrowRight, X, Clock, Globe, AlertCircle, UserCheck, TrendingUp, Users, Code2 } from "lucide-react";
+
+function CaseStudyDetails({ study }: { study: NonNullable<Project["caseStudy"]> }) {
+  return (
+    <>
+      <div className="hairline" />
+      <div>
+        <SectionLabel icon={UserCheck}>Key Design Decisions</SectionLabel>
+        <div className="space-y-5">
+          {study.decisions.map((decision) => (
+            <div key={decision.title}>
+              <h3 className="mb-2 text-[16px] font-semibold text-text-primary">{decision.title}</h3>
+              <p className="leading-[1.85] text-text-secondary">{decision.detail}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div>
+        <SectionLabel icon={TrendingUp}>Proposed Measurement Plan</SectionLabel>
+        <p className="mb-4 leading-[1.85] text-text-secondary">These are measures to validate with the product team. Verified outcome data was not available in the case-study source.</p>
+        <ul className="list-disc space-y-3 pl-5 text-text-secondary marker:text-gold">
+          {study.measurements.map((metric) => <li key={metric} className="leading-relaxed">{metric}</li>)}
+        </ul>
+      </div>
+    </>
+  );
+}
 
 const TECH_ICONS: Record<string, string> = {
   "Figma":        "/assets/tech-icons/figma.png",
@@ -45,7 +74,6 @@ const projectLogos: Record<string, string> = {
   bcnv: "/assets/project logo/BCNV.png",
   "sacombank-vr": "/assets/project logo/Sacombank.png",
   "sacombank-omni": "/assets/project logo/Sacombank.png",
-  oscar: "/assets/project logo/FPT.png",
   "cosmo-club": "/assets/logo partner two mode/mono/Cosmo.png",
 };
 
@@ -328,13 +356,22 @@ function ProjectVisual({ project }: { project: Project }) {
 
   return (
     <div className="relative aspect-[16/9] w-full overflow-hidden bg-white/[0.025]">
-      {image ? (
+      {project.slug === "myhealth360" ? (
+        <div className="absolute inset-0 flex items-center justify-center gap-3 px-5 py-4">
+          {caseStudyScreens.myhealth360.slice(0, 3).map((screen) => (
+            <div key={screen.src} className="relative h-full min-w-0 max-w-[30%] aspect-[1065/2000]">
+              <PhoneFrame screen={screen} interactive={false} />
+            </div>
+          ))}
+        </div>
+      ) : image ? (
         <Image
           src={image}
+          unoptimized={Boolean(project.caseStudyHref)}
           alt={`${project.name} project preview`}
           fill
           sizes="(min-width: 1024px) 560px, 100vw"
-          className="object-cover opacity-80 saturate-[0.85] contrast-[1.08] transition duration-700 group-hover:scale-[1.04] group-hover:opacity-95"
+          className="object-cover object-top opacity-80 saturate-[0.85] contrast-[1.08] transition duration-700 group-hover:scale-[1.04] group-hover:opacity-95"
         />
       ) : (
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(200,168,90,0.08),transparent_60%)]" />
@@ -354,9 +391,24 @@ function ProjectVisual({ project }: { project: Project }) {
   );
 }
 
+function FullCaseStudyCard({ project }: { project: Project }) {
+  return (
+    <Link href={project.caseStudyHref!} prefetch={false} aria-label={`View Case Study: ${project.name}`} className="group block h-full overflow-hidden rounded-xl border border-line bg-surface transition-colors hover:border-gold/25">
+      <ProjectVisual project={project} />
+      <div className="p-6 md:p-7">
+        <span className="mb-2 block font-mono text-[12px] uppercase tracking-[0.1em] text-gold">{project.category}</span>
+        <h3 className="font-heading text-[22px] font-bold tracking-tight text-text-primary">{project.name}</h3>
+        <p className="mt-4 line-clamp-2 text-[16px] leading-[1.75] text-text-secondary">{project.description}</p>
+        <span className="mt-6 block text-[14px] text-gold">View Full Case Study</span>
+      </div>
+    </Link>
+  );
+}
+
 function ProjectCard({ project, featured = false }: { project: Project; featured?: boolean }) {
   const [showModal, setShowModal] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const logo = projectLogos[project.slug];
   const logoOffset =
     project.slug === "sacombank-vr"
@@ -368,8 +420,29 @@ function ProjectCard({ project, featured = false }: { project: Project; featured
   useEffect(() => { setMounted(true); }, []);
 
   useEffect(() => {
-    if (showModal) document.body.style.overflow = "hidden";
-    return () => { document.body.style.overflow = ""; };
+    if (!showModal) return;
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    dialogRef.current?.querySelector<HTMLButtonElement>("button")?.focus();
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setShowModal(false);
+      }
+      if (event.key === "Tab") {
+        const controls = Array.from(dialogRef.current?.querySelectorAll<HTMLElement>('button, a[href], [tabindex="0"]') ?? []).filter((element) => element.getClientRects().length > 0);
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+        if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+      }
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKey);
+      previousFocus?.focus();
+    };
   }, [showModal]);
 
   return (
@@ -390,7 +463,7 @@ function ProjectCard({ project, featured = false }: { project: Project; featured
               <Image src={logo} alt={`${project.name} logo`} width={270} height={180} className={`max-h-[108px] w-auto object-contain opacity-85 transition duration-500 group-hover:opacity-100 group-hover:scale-105 ${logoOffset}`} />
             </div>
           )}
-          <div className="p-6 pt-0 md:p-7 md:pt-0">
+          <div className={`p-6 md:p-7 ${logo ? "pt-0 md:pt-0" : ""}`}>
             <span className="font-mono text-[9px] tracking-[0.12em] uppercase text-gold/70 block mb-2">
               {project.category}
             </span>
@@ -404,6 +477,8 @@ function ProjectCard({ project, featured = false }: { project: Project; featured
 
             <button
               onClick={() => setShowModal(true)}
+              aria-haspopup="dialog"
+              aria-label={`View Case Study: ${project.name}`}
               className="mt-6 flex items-center gap-2 text-[14px] text-gold hover:text-gold/80 transition-colors group/btn"
             >
               View Case Study
@@ -418,6 +493,10 @@ function ProjectCard({ project, featured = false }: { project: Project; featured
       <AnimatePresence>
         {showModal && (
           <motion.div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={`project-title-${project.slug}`}
             initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.97 }}
@@ -448,7 +527,7 @@ function ProjectCard({ project, featured = false }: { project: Project; featured
                   {project.category}
                 </span>
                 <div className="flex flex-col-reverse items-start gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-4">
-                  <h2 className="flex-1 font-heading font-bold text-[24px] leading-[1.1] tracking-tight text-text-primary md:text-[36px]">
+                  <h2 id={`project-title-${project.slug}`} className="flex-1 font-heading font-bold text-[24px] leading-[1.1] tracking-tight text-text-primary md:text-[36px]">
                     {project.name}
                   </h2>
                   {logo && (
@@ -463,6 +542,9 @@ function ProjectCard({ project, featured = false }: { project: Project; featured
                 </div>
 
                 <MetaChips timeframe={project.timeframe} role={project.role} />
+                {project.caseStudy && (
+                  <p className="mt-6 rounded-xl border border-gold/20 bg-gold/[0.05] p-4 text-[14px] leading-[1.8] text-text-secondary">{project.caseStudy.note}</p>
+                )}
 
                 <div className="mt-8 space-y-7 md:space-y-8">
                   <div>
@@ -510,6 +592,8 @@ function ProjectCard({ project, featured = false }: { project: Project; featured
                       </p>
                     </div>
                   )}
+
+                  {project.caseStudy && <CaseStudyDetails study={project.caseStudy} />}
 
                   {!!project.techStack?.length && (
                     <div>
@@ -739,7 +823,7 @@ function AdditionalWorkCard({ data }: { data: AdditionalCardData }) {
 }
 
 export default function FeaturedProjects() {
-  const featuredSlugs = ["ss-group", "rav", "emotico", "vinamilk", "sacombank-omni", "oscar"];
+  const featuredSlugs = ["ss-group", "rav", "emotico", "vinamilk", "sacombank-omni", "oscar", "myhealth360", "athena"];
   const additionalSlugs = ["fpt-techday", "bcnv", "sacombank-vr", "cosmo-club"];
 
   const featuredProjects = featuredSlugs
@@ -755,7 +839,7 @@ export default function FeaturedProjects() {
   );
 
   return (
-    <SectionWrapper id="projects">
+    <SectionWrapper>
       <FadeIn>
         <SectionTitle className="max-w-4xl">
           <span className="text-gold">Product Design Work</span> <span className="sm:whitespace-nowrap">Across Industries</span>
@@ -766,7 +850,7 @@ export default function FeaturedProjects() {
       <div className="mt-8 grid grid-cols-1 gap-5 md:mt-14 md:grid-cols-2">
         {featuredProjects.map((project, i) => (
           <FadeIn key={project.slug} delay={0.08 * i}>
-            <ProjectCard project={project} />
+            {project.caseStudyHref ? <FullCaseStudyCard project={project} /> : <ProjectCard project={project} />}
           </FadeIn>
         ))}
       </div>

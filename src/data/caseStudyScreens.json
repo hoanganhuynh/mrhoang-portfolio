@@ -1,0 +1,92 @@
+{
+  "myhealth360": [
+    {
+      "src": "/assets/projects/myhealth360/teleconsult-anonymized.jpg",
+      "title": "TeleConsult — Triage and service selection",
+      "description": "Suitability and service choice before the member commits to payment.",
+      "width": 375,
+      "height": 812
+    },
+    {
+      "src": "/assets/projects/myhealth360/lab-results.png",
+      "title": "My Lab Results — Detailed results",
+      "description": "Grouped result information and the entry point to health trends.",
+      "width": 375,
+      "height": 1549
+    },
+    {
+      "src": "/assets/projects/myhealth360/lab-trends.png",
+      "title": "My Lab Results — Health trends",
+      "description": "The original trend view connects measurements over time.",
+      "width": 1127,
+      "height": 2697
+    },
+    {
+      "src": "/assets/projects/myhealth360/health-planner.png",
+      "title": "My Health Planner — Reminder onboarding",
+      "description": "The original contextual onboarding introduces reminders for vaccinations and health screening.",
+      "width": 375,
+      "height": 812
+    },
+    {
+      "src": "/assets/projects/myhealth360/appointment-booking-anonymized.png",
+      "title": "Appointment booking — Clinic, date and time",
+      "description": "The original booking step keeps clinic, date and time choices visible before the member continues.",
+      "width": 1440,
+      "height": 1113
+    }
+  ],
+  "athena": [
+    {
+      "src": "/assets/projects/athena/create-appointment-anonymized.png",
+      "title": "Create New Appointment — Work order details",
+      "description": "A guided creation flow keeps appointment, work order, and resource details connected.",
+      "width": 1439,
+      "height": 1184
+    },
+    {
+      "src": "/assets/projects/athena/scheduling-conflict-anonymized.png",
+      "title": "Resource assignment — Conflict warning",
+      "description": "The original resource-selection screen surfaces an assignment conflict before saving.",
+      "width": 1439,
+      "height": 1000
+    },
+    {
+      "src": "/assets/projects/athena/dispatch-console-anonymized.png",
+      "title": "Dispatch Console — Gantt",
+      "description": "The original scheduling workspace brings work orders, resource availability, and assignment timelines into one view.",
+      "width": 1440,
+      "height": 1100
+    }
+  ],
+  "oscar": [
+    {
+      "src": "/assets/projects/oscar/event-overview-anonymized.png",
+      "title": "RFQ event — Overview and timing rules",
+      "description": "Event details, response deadlines and sourcing content stay together before the supplier accepts a bid invitation.",
+      "width": 2219,
+      "height": 1156
+    },
+    {
+      "src": "/assets/projects/oscar/rfq-creation-anonymized.png",
+      "title": "Create New eRFQ",
+      "description": "The original creation interface exposes the structure and detail of a sourcing event.",
+      "width": 2219,
+      "height": 3416
+    },
+    {
+      "src": "/assets/projects/oscar/bid-comparison.png",
+      "title": "Supplier Bid Comparison",
+      "description": "An original comparison screen supports reviewing supplier bids in one view.",
+      "width": 1415,
+      "height": 490
+    },
+    {
+      "src": "/assets/projects/oscar/clarification-centre-anonymized.png",
+      "title": "Clarification Centre — Sourcing view",
+      "description": "Questions and responses stay in the sourcing event rather than being scattered across email.",
+      "width": 1920,
+      "height": 1384
+    }
+  ]
+}
