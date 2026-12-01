@@ -94,7 +94,7 @@ export default function Certificates() {
         Showing {visible.length} of {filtered.length} {category === "all" ? "certificates" : `${categories.find((item) => item.id === category)?.label} certificates`}.
       </p>
 
-      <ul id="certificate-list" className="mt-5 grid gap-4 md:grid-cols-2 md:gap-5">
+      <ul id="certificate-list" className="mt-5 grid gap-4 sm:grid-cols-2 md:gap-5 lg:grid-cols-3">
         {visible.map((certificate) => (
           <li key={certificate.id} className="min-w-0">
             <a
@@ -108,10 +108,10 @@ export default function Certificates() {
                 alt={`LinkedIn Learning certificate awarded to Hoang Nguyen Le Bao for ${certificate.title}`}
                 width={certificate.imageWidth}
                 height={certificate.imageHeight}
-                sizes="(min-width: 1360px) 596px, (min-width: 768px) 46vw, 100vw"
+                sizes="(min-width: 1360px) 390px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, 100vw"
                 className="h-auto w-full"
               />
-              <h3 className="p-5 font-heading text-[18px] font-semibold leading-[1.4] tracking-tight text-text-primary transition-colors group-hover:text-gold md:p-6 md:text-[20px]">{certificate.title}</h3>
+              <h3 className="p-5 font-heading text-[18px] font-semibold leading-[1.4] tracking-tight text-text-primary transition-colors group-hover:text-gold md:p-6 md:text-[20px] lg:text-[18px]">{certificate.title}</h3>
               <span className="sr-only">Open certificate PDF in a new tab</span>
             </a>
           </li>
