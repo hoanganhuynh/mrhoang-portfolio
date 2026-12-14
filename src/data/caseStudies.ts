@@ -19,8 +19,8 @@ export const caseStudyProjects: Project[] = [
       "Booking with service, clinic, time selection, and inline confirmation",
     ],
     techStack: ["Figma"],
-    thumbnail: "/assets/projects/myhealth360/teleconsult-anonymized.jpg",
-    images: ["/assets/projects/myhealth360/teleconsult-anonymized.jpg", "/assets/projects/myhealth360/lab-results.png", "/assets/projects/myhealth360/lab-trends.png", "/assets/projects/myhealth360/health-planner.png", "/assets/projects/myhealth360/appointment-booking-anonymized.png"],
+    thumbnail: "/assets/projects/myhealth360/redesign/home.webp",
+    images: ["/assets/projects/myhealth360/redesign/home.webp", "/assets/projects/myhealth360/redesign/tele-triage.webp", "/assets/projects/myhealth360/redesign/lab-results.webp", "/assets/projects/myhealth360/redesign/health-plan.webp", "/assets/projects/myhealth360/redesign/lab-trends.webp", "/assets/projects/myhealth360/redesign/booking.webp", "/assets/projects/myhealth360/redesign/specialist.webp", "/assets/projects/myhealth360/redesign/gp-visit.webp", "/assets/projects/myhealth360/redesign/emc.webp", "/assets/projects/myhealth360/redesign/hospital.webp", "/assets/projects/myhealth360/redesign/radiology.webp", "/assets/projects/myhealth360/redesign/covid.webp"],
   },
   {
     slug: "oscar",
@@ -41,8 +41,8 @@ export const caseStudyProjects: Project[] = [
       "A documented handoff from award to contract, order confirmation, and ship notices",
     ],
     techStack: ["Figma"],
-    thumbnail: "/assets/projects/oscar/clarification-centre-anonymized.png",
-    images: ["/assets/projects/oscar/event-overview-anonymized.png", "/assets/projects/oscar/rfq-creation-anonymized.png", "/assets/projects/oscar/bid-comparison.png", "/assets/projects/oscar/clarification-centre-anonymized.png"],
+    thumbnail: "/assets/projects/oscar/redesign/bid-analysis.webp",
+    images: ["/assets/projects/oscar/redesign/dashboard.webp", "/assets/projects/oscar/redesign/rfq-creation.webp", "/assets/projects/oscar/redesign/bid-analysis.webp", "/assets/projects/oscar/redesign/clarifications.webp", "/assets/projects/oscar/redesign/supplier-response.webp", "/assets/projects/oscar/redesign/contract.webp"],
   },
   {
     slug: "athena",
@@ -63,7 +63,7 @@ export const caseStudyProjects: Project[] = [
       "Contract search and approval views with a checkable history",
     ],
     techStack: ["Figma"],
-    thumbnail: "/assets/projects/athena/dispatch-console-anonymized.png",
-    images: ["/assets/projects/athena/create-appointment-anonymized.png", "/assets/projects/athena/scheduling-conflict-anonymized.png", "/assets/projects/athena/dispatch-console-anonymized.png"],
+    thumbnail: "/assets/projects/athena/redesign/dispatch-console.webp",
+    images: ["/assets/projects/athena/redesign/dispatch-console.webp", "/assets/projects/athena/redesign/work-order.webp", "/assets/projects/athena/redesign/conflict.webp", "/assets/projects/athena/redesign/sourcing-events.webp", "/assets/projects/athena/redesign/supplier-portal.webp", "/assets/projects/athena/redesign/reports.webp"],
   },
 ];

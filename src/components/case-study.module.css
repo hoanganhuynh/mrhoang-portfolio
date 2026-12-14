@@ -96,8 +96,6 @@
 .caption { margin-top: 16px; }
 .caption h3 { font: 600 18px var(--font-heading); line-height: 1.5; color: var(--color-text-primary); }
 .caption p { margin: 8px 0 0; font-size: 14px; line-height: 1.8; color: var(--color-text-secondary); }
-.caption .phoneHint { margin-top: 12px; font-size: 12px; color: var(--color-text-muted); }
-.phoneHint a { color: var(--color-gold); text-underline-offset: 4px; }
 .footer { max-width: 1300px; margin: auto; padding: 32px; border-top: 1px solid var(--color-line); }
 .hero h1, .section h2, .content h3 { text-wrap: balance; }
 .summary, .content p { text-wrap: pretty; }

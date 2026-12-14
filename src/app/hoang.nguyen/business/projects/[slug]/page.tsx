@@ -68,14 +68,14 @@ export default async function ProjectCaseStudy({ params }: Params) {
               <section className={styles.section} id={section.id} key={section.id}>
                 {section.key === "mockups" && (
                   <>
-                    <h2 className={styles.galleryHeading}>Original interface screens</h2>
+                    <h2 className={styles.galleryHeading}>Redesigned interface screens</h2>
                     <div className={`${styles.gallery} ${slug === "myhealth360" ? styles.portraitGallery : ""}`}>
                       {gallery.map((screen) => (
                         <figure className={`${styles.screen} ${screen.width > screen.height ? styles.landscape : ""}`} key={screen.src}>
                           {slug === "myhealth360" && screen.width < screen.height ? <PhoneFrame screen={screen} /> : <a className={styles.imageLink} href={screen.src} target="_blank" rel="noopener noreferrer" aria-label={`Open ${screen.title} at full size`}>
                             <Image src={screen.src} alt={screen.title} width={screen.width} height={screen.height} unoptimized sizes={slug === "myhealth360" ? "(min-width: 1024px) 420px, (min-width: 601px) 45vw, 100vw" : "(min-width: 1360px) 970px, 100vw"} />
                           </a>}
-                          <figcaption className={styles.caption}><h3>{screen.title}</h3><p>{screen.description}</p>{slug === "myhealth360" && screen.width < screen.height && <p className={styles.phoneHint}>Scroll inside the phone · <a href={screen.src} target="_blank" rel="noopener noreferrer" aria-label={`Open ${screen.title} at full size`}>View full screen ↗</a></p>}</figcaption>
+                          <figcaption className={styles.caption}><h3>{screen.title}</h3><p>{screen.description}</p></figcaption>
                         </figure>
                       ))}
                     </div>

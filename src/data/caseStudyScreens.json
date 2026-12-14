@@ -1,92 +1,192 @@
 {
   "myhealth360": [
     {
-      "src": "/assets/projects/myhealth360/teleconsult-anonymized.jpg",
-      "title": "TeleConsult — Triage and service selection",
-      "description": "Suitability and service choice before the member commits to payment.",
+      "src": "/assets/projects/myhealth360/redesign/home.webp",
+      "title": "Home — Next appointment and shortcuts",
+      "description": "The next visit sits above customisable shortcuts, with a switch between the member and a dependent.",
       "width": 375,
-      "height": 812
+      "height": 835,
+      "top": 204,
+      "bottom": 85
     },
     {
-      "src": "/assets/projects/myhealth360/lab-results.png",
-      "title": "My Lab Results — Detailed results",
-      "description": "Grouped result information and the entry point to health trends.",
+      "src": "/assets/projects/myhealth360/redesign/tele-triage.webp",
+      "title": "TeleConsult — Suitability questions",
+      "description": "Three questions decide whether video care fits, before any service or payment.",
       "width": 375,
-      "height": 1549
+      "height": 812,
+      "top": 124,
+      "bottom": 68
     },
     {
-      "src": "/assets/projects/myhealth360/lab-trends.png",
-      "title": "My Lab Results — Health trends",
-      "description": "The original trend view connects measurements over time.",
-      "width": 1127,
-      "height": 2697
-    },
-    {
-      "src": "/assets/projects/myhealth360/health-planner.png",
-      "title": "My Health Planner — Reminder onboarding",
-      "description": "The original contextual onboarding introduces reminders for vaccinations and health screening.",
+      "src": "/assets/projects/myhealth360/redesign/lab-results.webp",
+      "title": "My Lab Results — Grouped by profile",
+      "description": "Each value shows its healthy range and a plain in-range or out-of-range flag.",
       "width": 375,
-      "height": 812
+      "height": 1199,
+      "top": 124
     },
     {
-      "src": "/assets/projects/myhealth360/appointment-booking-anonymized.png",
-      "title": "Appointment booking — Clinic, date and time",
-      "description": "The original booking step keeps clinic, date and time choices visible before the member continues.",
-      "width": 1440,
-      "height": 1113
-    }
-  ],
-  "athena": [
-    {
-      "src": "/assets/projects/athena/create-appointment-anonymized.png",
-      "title": "Create New Appointment — Work order details",
-      "description": "A guided creation flow keeps appointment, work order, and resource details connected.",
-      "width": 1439,
-      "height": 1184
+      "src": "/assets/projects/myhealth360/redesign/health-plan.webp",
+      "title": "Healthier SG — Health plan",
+      "description": "Actions, goals and journey, with the next step on each card.",
+      "width": 375,
+      "height": 854,
+      "top": 124,
+      "bottom": 85
     },
     {
-      "src": "/assets/projects/athena/scheduling-conflict-anonymized.png",
-      "title": "Resource assignment — Conflict warning",
-      "description": "The original resource-selection screen surfaces an assignment conflict before saving.",
-      "width": 1439,
-      "height": 1000
+      "src": "/assets/projects/myhealth360/redesign/lab-trends.webp",
+      "title": "My Lab Results — Trend",
+      "description": "Five visits against the healthy range, with a way to book a review.",
+      "width": 375,
+      "height": 812,
+      "top": 124
     },
     {
-      "src": "/assets/projects/athena/dispatch-console-anonymized.png",
-      "title": "Dispatch Console — Gantt",
-      "description": "The original scheduling workspace brings work orders, resource availability, and assignment timelines into one view.",
-      "width": 1440,
-      "height": 1100
+      "src": "/assets/projects/myhealth360/redesign/booking.webp",
+      "title": "Appointment booking — Date and time",
+      "description": "A four-step booking with progress and large choices.",
+      "width": 375,
+      "height": 812,
+      "top": 124,
+      "bottom": 68
+    },
+    {
+      "src": "/assets/projects/myhealth360/redesign/specialist.webp",
+      "title": "Find a Specialist",
+      "description": "Search, specialist and allied health tabs, filters and favourites.",
+      "width": 375,
+      "height": 812,
+      "top": 124
+    },
+    {
+      "src": "/assets/projects/myhealth360/redesign/gp-visit.webp",
+      "title": "GP clinic visit",
+      "description": "The visit leads to the e-MC, the referral, the referred specialist and the receipt.",
+      "width": 375,
+      "height": 812,
+      "top": 124
+    },
+    {
+      "src": "/assets/projects/myhealth360/redesign/emc.webp",
+      "title": "e-MC",
+      "description": "The medical certificate, ready to share. Sample data.",
+      "width": 375,
+      "height": 812,
+      "top": 124
+    },
+    {
+      "src": "/assets/projects/myhealth360/redesign/hospital.webp",
+      "title": "Hospital visits and bills",
+      "description": "Outstanding amounts are visible on the visit that caused them.",
+      "width": 375,
+      "height": 812,
+      "top": 124
+    },
+    {
+      "src": "/assets/projects/myhealth360/redesign/radiology.webp",
+      "title": "Radiology reports",
+      "description": "Reports by date, with a viewing guide and sorting.",
+      "width": 375,
+      "height": 812,
+      "top": 124
+    },
+    {
+      "src": "/assets/projects/myhealth360/redesign/covid.webp",
+      "title": "COVID-19 certificates",
+      "description": "PDF or QR code, grouped by the authority a destination asks for.",
+      "width": 375,
+      "height": 812,
+      "top": 124
     }
   ],
   "oscar": [
     {
-      "src": "/assets/projects/oscar/event-overview-anonymized.png",
-      "title": "RFQ event — Overview and timing rules",
-      "description": "Event details, response deadlines and sourcing content stay together before the supplier accepts a bid invitation.",
-      "width": 2219,
-      "height": 1156
+      "src": "/assets/projects/oscar/redesign/dashboard.webp",
+      "title": "Buyer dashboard",
+      "description": "Open events, what is waiting on the buyer, and the status of each sourcing event.",
+      "width": 1440,
+      "height": 900
     },
     {
-      "src": "/assets/projects/oscar/rfq-creation-anonymized.png",
-      "title": "Create New eRFQ",
-      "description": "The original creation interface exposes the structure and detail of a sourcing event.",
-      "width": 2219,
-      "height": 3416
+      "src": "/assets/projects/oscar/redesign/rfq-creation.webp",
+      "title": "Create new eRFQ",
+      "description": "A step list with overall completion; values from the purchase request are locked.",
+      "width": 1440,
+      "height": 1482
     },
     {
-      "src": "/assets/projects/oscar/bid-comparison.png",
-      "title": "Supplier Bid Comparison",
-      "description": "An original comparison screen supports reviewing supplier bids in one view.",
-      "width": 1415,
-      "height": 490
+      "src": "/assets/projects/oscar/redesign/bid-analysis.webp",
+      "title": "Bid analysis",
+      "description": "Bids side by side, with the best value marked on each row.",
+      "width": 1440,
+      "height": 900
     },
     {
-      "src": "/assets/projects/oscar/clarification-centre-anonymized.png",
-      "title": "Clarification Centre — Sourcing view",
-      "description": "Questions and responses stay in the sourcing event rather than being scattered across email.",
-      "width": 1920,
-      "height": 1384
+      "src": "/assets/projects/oscar/redesign/clarifications.webp",
+      "title": "Clarification Centre",
+      "description": "Questions and answers stay with the event and keep a visible status.",
+      "width": 1440,
+      "height": 1333
+    },
+    {
+      "src": "/assets/projects/oscar/redesign/supplier-response.webp",
+      "title": "Supplier — Submit response",
+      "description": "The supplier sees every section of the bid and the closing time.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "src": "/assets/projects/oscar/redesign/contract.webp",
+      "title": "Contract manager",
+      "description": "Contracts after award, with value and approval status.",
+      "width": 1440,
+      "height": 900
+    }
+  ],
+  "athena": [
+    {
+      "src": "/assets/projects/athena/redesign/dispatch-console.webp",
+      "title": "Dispatch console",
+      "description": "Open work orders beside a timeline by team; a double booking is outlined.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "src": "/assets/projects/athena/redesign/work-order.webp",
+      "title": "New appointment — Work order",
+      "description": "The linked work order fills in its own details.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "src": "/assets/projects/athena/redesign/conflict.webp",
+      "title": "New appointment — Conflict warning",
+      "description": "The clash shows while choosing a resource, with the next available person.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "src": "/assets/projects/athena/redesign/sourcing-events.webp",
+      "title": "Sourcing events",
+      "description": "Each event shows its stage next to the state of its field work.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "src": "/assets/projects/athena/redesign/supplier-portal.webp",
+      "title": "Supplier RFQ portal",
+      "description": "Invitations, submitted bids and closing dates.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "src": "/assets/projects/athena/redesign/reports.webp",
+      "title": "Report summary",
+      "description": "Contract review volume, value and approval time.",
+      "width": 1440,
+      "height": 900
     }
   ]
 }
