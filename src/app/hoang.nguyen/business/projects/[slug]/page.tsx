@@ -63,9 +63,9 @@ export default async function ProjectCaseStudy({ params }: Params) {
                     <div className={`${styles.gallery} ${hasPhones ? styles.portraitGallery : ""}`}>
                       {gallery.map((screen) => (
                         <figure className={`${styles.screen} ${screen.width > screen.height ? styles.landscape : ""}`} key={screen.src}>
-                          {screen.width === 375 ? <PhoneFrame screen={screen} /> : <a className={styles.imageLink} href={screen.src} target="_blank" rel="noopener noreferrer" aria-label={`Open ${screen.title} at full size`}>
+                          {screen.width === 375 ? <PhoneFrame screen={screen} /> : <div className={styles.macbook}><a className={styles.macbookScreen} href={screen.src} target="_blank" rel="noopener noreferrer" aria-label={`Open ${screen.title} at full size`}>
                             <Image src={screen.src} alt={screen.title} width={screen.width} height={screen.height} unoptimized sizes={hasPhones && screen.width < screen.height ? "(min-width: 1024px) 420px, (min-width: 601px) 45vw, 100vw" : "(min-width: 1360px) 970px, 100vw"} />
-                          </a>}
+                          </a></div>}
                           <figcaption className={styles.caption}><h3>{screen.title}</h3><p>{screen.description}</p></figcaption>
                         </figure>
                       ))}

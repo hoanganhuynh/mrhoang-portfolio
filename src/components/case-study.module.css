@@ -49,6 +49,11 @@
 .content :global(.g2), .content :global(.g4) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .content :global(.card), .content :global(.ls-step), .content :global(.persona) { border: 1px solid var(--color-line); background: var(--color-surface); border-radius: 14px; padding: 22px; min-width: 0; }
 .content :global(.card) h3 { margin-top: 0; }
+/* stacked cards outside a grid need their own spacing */
+.content > :global(.card) { margin: 16px 0; }
+.content :global(.card) > :first-child { margin-top: 0; }
+.content :global(.card) > :last-child { margin-bottom: 0; }
+.content :global(.kpi) h3 { margin-bottom: 4px; font-size: 40px; line-height: 1.15; color: var(--color-gold); }
 .content :global(.fact) { display: flex; flex-direction: column; gap: 12px; }
 .content :global(.fact) > b { font-family: var(--font-heading); font-size: 28px; color: var(--color-text-primary); }
 .content :global(.fact) > span { font-size: 14px; }
@@ -89,8 +94,12 @@
 .portraitGallery .screen:not(.landscape) { width: 100%; max-width: 375px; justify-self: center; }
 .screen { min-width: 0; margin: 0; }
 .landscape { grid-column: 1 / -1; }
-.imageLink { display: block; overflow: hidden; border-radius: 14px; border: 1px solid var(--color-line-strong); background: #fff; }
-.imageLink img { width: 100%; height: auto; display: block; }
+.macbook { padding: 0 5%; }
+/* 16:10 display; taller screens scroll inside it */
+.macbookScreen { display: block; aspect-ratio: 16 / 10; overflow-y: auto; border: solid #0c0e11; border-width: 14px 12px; border-radius: 20px 20px 4px 4px; outline: 2px solid #565c66; background: #fff; box-sizing: content-box; }
+.macbookScreen img { width: 100%; height: auto; display: block; }
+.macbook::after { content: ""; display: block; height: 16px; margin: 2px -5.5% 0; border-radius: 3px 3px 16px 16px; background: linear-gradient(#111317, #111317) top center / 14% 6px no-repeat, linear-gradient(#8d939c, #4b515a 35%, #24272c); }
+@media (max-width: 600px) { .macbookScreen { border-width: 7px 6px; border-radius: 11px 11px 2px 2px; } .macbook::after { height: 8px; } }
 .caption { margin-top: 16px; }
 .caption h3 { font: 600 18px var(--font-heading); line-height: 1.5; color: var(--color-text-primary); }
 .caption p { margin: 8px 0 0; font-size: 14px; line-height: 1.8; color: var(--color-text-secondary); }
@@ -210,7 +219,7 @@
   .colorBlock { height: 80px; }
 }
 
-/* Care journey and care-programme workflows (MyHealth360) */
+/* Care journey and care-programme workflows (My Health Mobile App) */
 .careBoard { margin: 24px 0 32px; padding: 24px; border-radius: 16px; background: #fafbf9; color: #26313a; }
 .content .careBoard ul, .content .careBoard ol { list-style: none; padding: 0; margin: 0; }
 .content .careBoard li { margin: 0; padding: 0; }

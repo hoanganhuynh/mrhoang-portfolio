@@ -1,6 +1,6 @@
 import styles from "./case-study.module.css";
 
-// Rebuilt from the MyHealth360 working notes. Partner branding, system names and
+// Rebuilt from the My Health Mobile App working notes. Partner branding, system names and
 // internal references are deliberately left out; only the journey logic is shown.
 
 type Actor = "resident" | "doctor" | "decision";

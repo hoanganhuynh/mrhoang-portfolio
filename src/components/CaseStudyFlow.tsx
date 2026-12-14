@@ -7,7 +7,7 @@ const n = (id: string, label: string, kind: Node["kind"], x: number, y: number):
 const e = (from: string, to: string, label?: string, points?: [number, number][]): Edge => ({ from, to, label, points });
 
 const flows: Record<string, Flow> = {
-  "myhealth360-care": {
+  "my-health-app-care": {
     title: "From care intent to the right next step",
     description: "Triage comes before payment. Members who need an in-person visit return to the booking path.",
     height: 570,
@@ -21,42 +21,42 @@ const flows: Record<string, Flow> = {
     nodes: [n("start", "Choose|claim type", "terminal", 130, 75), n("scan", "Scan or upload|receipt", "action", 430, 75), n("apply", "Check & apply|details", "action", 730, 75), n("submit", "Submit claim", "action", 730, 245), n("complete", "Documents|complete?", "decision", 430, 245), n("missing", "Member adds|document", "action", 130, 245), n("endorse", "HR reviews|& endorses", "action", 430, 415), n("end", "Status shows|in the app", "terminal", 730, 415)],
     edges: [e("start", "scan"), e("scan", "apply"), e("apply", "submit"), e("submit", "complete"), e("complete", "missing", "No"), e("missing", "complete", undefined, [[130, 160], [430, 160]]), e("complete", "endorse", "Yes"), e("endorse", "end")],
   },
-  "athena-dispatch": {
-    title: "Appointment creation & dispatch",
+  "aircraft-parts-dispatch": {
+    title: "Appointment creation & scheduling",
     description: "Resolve scheduling conflicts at resource selection, before the appointment is created.",
     height: 610,
-    nodes: [n("start", "Appointment list", "terminal", 130, 75), n("details", "Appointment|details", "action", 430, 75), n("work", "Work order|details", "action", 730, 75), n("resource", "Select resource", "action", 730, 245), n("conflict", "Scheduling|conflict?", "decision", 430, 245), n("change", "Change resource|or time slot", "action", 130, 245), n("create", "Create|appointment", "action", 430, 440), n("gantt", "Assign work on|Dispatch Gantt", "action", 730, 440), n("end", "Work scheduled", "terminal", 730, 555)],
+    nodes: [n("start", "Appointment list", "terminal", 130, 75), n("details", "Appointment|details", "action", 430, 75), n("work", "Work order|details", "action", 730, 75), n("resource", "Select resource", "action", 730, 245), n("conflict", "Scheduling|conflict?", "decision", 430, 245), n("change", "Change resource|or time slot", "action", 130, 245), n("create", "Create|appointment", "action", 430, 440), n("gantt", "Assign work on|maintenance board", "action", 730, 440), n("end", "Work scheduled", "terminal", 730, 555)],
     edges: [e("start", "details"), e("details", "work"), e("work", "resource"), e("resource", "conflict"), e("conflict", "change", "Yes"), e("change", "resource", undefined, [[130, 340], [730, 340]]), e("conflict", "create", "No"), e("create", "gantt"), e("gantt", "end")],
   },
-  "athena-rfq": {
+  "aircraft-parts-rfq": {
     title: "Supplier response & submission",
     description: "A guided response leads to one review point and a visible post-submission timeline.",
     height: 590,
     nodes: [n("start", "RFQ Portal", "terminal", 130, 75), n("event", "Select event &|read requirements", "action", 430, 75), n("response", "Response|steps 1–3", "action", 730, 75), n("cost", "Cost breakdown|& pricing", "action", 730, 245), n("docs", "Documents &|clarifications", "action", 430, 245), n("review", "Review response", "action", 130, 245), n("ready", "Ready to|submit?", "decision", 130, 435), n("submit", "Submit bid", "action", 430, 435), n("end", "Track submission|timeline", "terminal", 730, 435)],
     edges: [e("start", "event"), e("event", "response"), e("response", "cost"), e("cost", "docs"), e("docs", "review"), e("review", "ready"), e("ready", "submit", "Yes"), e("submit", "end"), e("ready", "docs", "Revise", [[130, 550], [870, 550], [870, 340], [430, 340]])],
   },
-  "athena-contract": {
+  "aircraft-parts-contract": {
     title: "Contract review & approvals",
     description: "Search, review and approval share an auditable trail through to reporting.",
     height: 410,
     nodes: [n("start", "Search contract", "terminal", 130, 75), n("results", "Review results|& contract details", "action", 430, 75), n("approval", "Approval|decision", "decision", 730, 75), n("revise", "Revise contract", "action", 430, 285), n("end", "Approved contract|& report summary", "terminal", 730, 285)],
     edges: [e("start", "results"), e("results", "approval"), e("approval", "end", "Approved"), e("approval", "revise", "Changes needed", [[870, 75], [870, 365], [430, 365]]), e("revise", "results")],
   },
-  "oscar-buyer": {
+  "source-to-pay-buyer": {
     title: "Buyer — from requirements to award",
     description: "The creation flow feeds one sourcing event, with clarifications and bid comparison kept in context.",
     height: 590,
     nodes: [n("start", "My Portfolio", "terminal", 130, 75), n("create", "Basic information|& requirements", "action", 430, 75), n("setup", "Documents, rules|& supplier invite", "action", 730, 75), n("review", "Review event", "action", 730, 245), n("ready", "Ready to|publish?", "decision", 430, 245), n("revise", "Complete missing|requirements", "action", 130, 245), n("clarify", "Publish & manage|clarifications", "action", 430, 440), n("compare", "Bid analysis|& scorecard", "action", 730, 440), n("end", "Award", "terminal", 730, 550)],
     edges: [e("start", "create"), e("create", "setup"), e("setup", "review"), e("review", "ready"), e("ready", "revise", "No"), e("revise", "create", undefined, [[130, 160], [430, 160]]), e("ready", "clarify", "Yes"), e("clarify", "compare"), e("compare", "end")],
   },
-  "oscar-supplier": {
+  "source-to-pay-supplier": {
     title: "Supplier — from invitation to submission",
     description: "Technical, commercial and supporting information converge on a review step before submission.",
     height: 590,
     nodes: [n("start", "My Event", "terminal", 130, 75), n("terms", "Terms & NDA", "action", 430, 75), n("technical", "Technical|response", "action", 730, 75), n("commercial", "Pricing &|cost breakdown", "action", 730, 245), n("docs", "Documents &|clarifications", "action", 430, 245), n("review", "Review response", "action", 130, 245), n("ready", "Ready to|submit?", "decision", 130, 435), n("submit", "Submit bid", "action", 430, 435), n("end", "Post-submission|timeline", "terminal", 730, 435)],
     edges: [e("start", "terms"), e("terms", "technical"), e("technical", "commercial"), e("commercial", "docs"), e("docs", "review"), e("review", "ready"), e("ready", "submit", "Yes"), e("submit", "end"), e("ready", "docs", "Revise", [[130, 550], [870, 550], [870, 340], [430, 340]])],
   },
-  "oscar-post-award": {
+  "source-to-pay-post-award": {
     title: "Post-award handoff",
     description: "The awarded sourcing event continues into contract management and order confirmation.",
     height: 300,

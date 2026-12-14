@@ -9,7 +9,7 @@ const axes = [
     label: ["Product", "Design"],
     score: 9,
     evidence:
-      "Strongest axis. Head of Digital Design at Sacombank (11/2022–07/2025), owning the Retail & SME web and app ecosystem at roughly 18,000 screens. Now designing Sale App, Premier and the GE Vernova Oscar Source-to-Pay flows at FPT.",
+      "Strongest axis. Head of Digital Design at Sacombank (11/2022–07/2025), owning the Retail & SME web and app ecosystem at roughly 18,000 screens. Now designing Sale App, Premier and the GE Vernova Source-to-Pay flows at FPT.",
   },
   {
     name: "Research & Psychology",

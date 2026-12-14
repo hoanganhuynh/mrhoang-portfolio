@@ -403,7 +403,7 @@ function ProjectCard({ project, featured = false }: { project: Project; featured
   const logoOffset =
     project.slug === "sacombank-vr"
       ? "translate-x-[10px]"
-      : project.slug === "ss-group" || project.slug === "fpt-techday" || project.slug === "oscar" || project.slug === "emotico" || project.slug === "rav"
+      : project.slug === "ss-group" || project.slug === "fpt-techday" || project.slug === "source-to-pay" || project.slug === "emotico" || project.slug === "rav"
         ? "-translate-x-4"
         : "";
 
@@ -813,7 +813,7 @@ function AdditionalWorkCard({ data }: { data: AdditionalCardData }) {
 }
 
 export default function FeaturedProjects() {
-  const featuredSlugs = ["ss-group", "rav", "emotico", "vinamilk", "sacombank-omni", "oscar", "myhealth360", "athena", "assure"];
+  const featuredSlugs = ["ss-group", "rav", "emotico", "vinamilk", "sacombank-omni", "source-to-pay", "my-health-app", "aircraft-parts", "assure"];
   const additionalSlugs = ["fpt-techday", "bcnv", "sacombank-vr", "cosmo-club"];
 
   const featuredProjects = featuredSlugs
