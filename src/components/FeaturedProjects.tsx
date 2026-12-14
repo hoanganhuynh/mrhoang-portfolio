@@ -2,8 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import PhoneFrame from "./PhoneFrame";
-import caseStudyScreens from "@/data/caseStudyScreens.json";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -356,15 +354,7 @@ function ProjectVisual({ project }: { project: Project }) {
 
   return (
     <div className="relative aspect-[16/9] w-full overflow-hidden bg-white/[0.025]">
-      {project.slug === "myhealth360" ? (
-        <div className="absolute inset-0 flex items-center justify-center gap-3 px-5 py-4">
-          {caseStudyScreens.myhealth360.slice(0, 3).map((screen) => (
-            <div key={screen.src} className="relative h-full min-w-0 max-w-[30%] aspect-[1065/2000]">
-              <PhoneFrame screen={screen} interactive={false} />
-            </div>
-          ))}
-        </div>
-      ) : image ? (
+      {image ? (
         <Image
           src={image}
           unoptimized={Boolean(project.caseStudyHref)}
@@ -823,7 +813,7 @@ function AdditionalWorkCard({ data }: { data: AdditionalCardData }) {
 }
 
 export default function FeaturedProjects() {
-  const featuredSlugs = ["ss-group", "rav", "emotico", "vinamilk", "sacombank-omni", "oscar", "myhealth360", "athena"];
+  const featuredSlugs = ["ss-group", "rav", "emotico", "vinamilk", "sacombank-omni", "oscar", "myhealth360", "athena", "assure"];
   const additionalSlugs = ["fpt-techday", "bcnv", "sacombank-vr", "cosmo-club"];
 
   const featuredProjects = featuredSlugs

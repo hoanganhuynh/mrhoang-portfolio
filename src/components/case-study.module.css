@@ -9,8 +9,6 @@
 .notice { max-width: 850px; margin-top: 28px; color: var(--color-text-secondary); font-size: 14px; line-height: 1.8; }
 .heroPreview { max-width: 1236px; margin: 0 auto 80px; border: 1px solid var(--color-line-strong); border-radius: 20px; overflow: hidden; background: var(--color-surface); }
 .heroPreview > img { display: block; width: 100%; height: auto; max-height: 760px; object-fit: cover; object-position: top; }
-.phonePreview { display: flex; align-items: center; justify-content: center; gap: 32px; padding: 44px; }
-.heroPhone { width: 280px; max-width: 30%; flex: 0 1 280px; }
 .layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 56px; max-width: 1300px; margin: auto; padding: 0 32px 100px; }
 .toc { align-self: start; position: sticky; top: 108px; max-height: calc(100vh - 130px); display: flex; flex-direction: column; padding: 12px 0; }
 .tocHeader { flex: 0 0 auto; padding-bottom: 22px; margin-bottom: 12px; border-bottom: 1px solid var(--color-line); }
@@ -204,8 +202,6 @@
   .summary { font-size: 17px; }
   .layout { padding: 0 24px 60px; }
   .heroPreview { margin: 0 24px 48px; border-radius: 14px; }
-  .phonePreview { gap: 12px; padding: 18px; }
-  .heroPhone { min-width: 0; width: 30%; }
   .section { padding: 44px 0; }
   .content :global(.g2), .content :global(.g4), .content :global(.empathy) { grid-template-columns: minmax(0, 1fr); }
   .portraitGallery { grid-template-columns: minmax(0, 1fr); }

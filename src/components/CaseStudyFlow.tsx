@@ -14,6 +14,13 @@ const flows: Record<string, Flow> = {
     nodes: [n("start", "Home", "terminal", 130, 75), n("choose", "Choose|TeleConsult", "action", 430, 75), n("triage", "Complete triage", "action", 730, 75), n("suitable", "Suitable for|remote care?", "decision", 730, 250), n("service", "Choose service|& medications", "action", 430, 250), n("pay", "Payment &|waiting room", "action", 130, 250), n("consult", "Video consult", "action", 130, 440), n("end", "History &|follow-up plan", "terminal", 430, 440), n("clinic", "Book GP /|Specialist visit", "action", 730, 440)],
     edges: [e("start", "choose"), e("choose", "triage"), e("triage", "suitable"), e("suitable", "service", "Yes"), e("service", "pay"), e("pay", "consult"), e("consult", "end"), e("suitable", "clinic", "No"), e("clinic", "end", "After visit")],
   },
+  "assure-claim": {
+    title: "A claim, from receipt to HR",
+    description: "The member confirms what was read from the receipt; a missing document is asked for on the claim itself.",
+    height: 500,
+    nodes: [n("start", "Choose|claim type", "terminal", 130, 75), n("scan", "Scan or upload|receipt", "action", 430, 75), n("apply", "Check & apply|details", "action", 730, 75), n("submit", "Submit claim", "action", 730, 245), n("complete", "Documents|complete?", "decision", 430, 245), n("missing", "Member adds|document", "action", 130, 245), n("endorse", "HR reviews|& endorses", "action", 430, 415), n("end", "Status shows|in the app", "terminal", 730, 415)],
+    edges: [e("start", "scan"), e("scan", "apply"), e("apply", "submit"), e("submit", "complete"), e("complete", "missing", "No"), e("missing", "complete", undefined, [[130, 160], [430, 160]]), e("complete", "endorse", "Yes"), e("endorse", "end")],
+  },
   "athena-dispatch": {
     title: "Appointment creation & dispatch",
     description: "Resolve scheduling conflicts at resource selection, before the appointment is created.",

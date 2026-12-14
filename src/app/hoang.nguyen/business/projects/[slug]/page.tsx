@@ -30,7 +30,8 @@ export default async function ProjectCaseStudy({ params }: Params) {
   const study = content[slug as CaseSlug];
   const project = caseStudyProjects.find((item) => item.slug === slug)!;
   const gallery = screens[slug as keyof typeof screens];
-  const heroScreen = gallery.find((screen) => screen.src === project.thumbnail) ?? gallery[0];
+  /** galleries with 375px app screens show them inside a phone */
+  const hasPhones = gallery.some((screen) => screen.width === 375);
 
   return (
     <div className={styles.page}>
@@ -43,17 +44,7 @@ export default async function ProjectCaseStudy({ params }: Params) {
           <div className={styles.meta}><span>{project.category}</span><span>{project.role}</span></div>
         </div>
         <div className={styles.heroPreview}>
-          {slug === "myhealth360" ? (
-            <div className={styles.phonePreview}>
-              {[gallery[0], gallery[3], gallery[2]].map((screen) => (
-                <div className={styles.heroPhone} key={screen.src}>
-                  <PhoneFrame screen={screen} interactive={false} />
-                </div>
-              ))}
-            </div>
-          ) : (
-            <Image src={heroScreen.src} alt={heroScreen.title} width={heroScreen.width} height={heroScreen.height} sizes="(min-width: 1360px) 1236px, 100vw" priority unoptimized />
-          )}
+          <Image src={project.thumbnail!} alt={`${project.name} cover`} width={1920} height={1080} sizes="(min-width: 1360px) 1236px, 100vw" priority unoptimized />
         </div>
         <div className={styles.layout}>
           <nav className={styles.toc} aria-label={`${project.name} case study contents`}>
@@ -69,11 +60,11 @@ export default async function ProjectCaseStudy({ params }: Params) {
                 {section.key === "mockups" && (
                   <>
                     <h2 className={styles.galleryHeading}>Redesigned interface screens</h2>
-                    <div className={`${styles.gallery} ${slug === "myhealth360" ? styles.portraitGallery : ""}`}>
+                    <div className={`${styles.gallery} ${hasPhones ? styles.portraitGallery : ""}`}>
                       {gallery.map((screen) => (
                         <figure className={`${styles.screen} ${screen.width > screen.height ? styles.landscape : ""}`} key={screen.src}>
-                          {slug === "myhealth360" && screen.width < screen.height ? <PhoneFrame screen={screen} /> : <a className={styles.imageLink} href={screen.src} target="_blank" rel="noopener noreferrer" aria-label={`Open ${screen.title} at full size`}>
-                            <Image src={screen.src} alt={screen.title} width={screen.width} height={screen.height} unoptimized sizes={slug === "myhealth360" ? "(min-width: 1024px) 420px, (min-width: 601px) 45vw, 100vw" : "(min-width: 1360px) 970px, 100vw"} />
+                          {screen.width === 375 ? <PhoneFrame screen={screen} /> : <a className={styles.imageLink} href={screen.src} target="_blank" rel="noopener noreferrer" aria-label={`Open ${screen.title} at full size`}>
+                            <Image src={screen.src} alt={screen.title} width={screen.width} height={screen.height} unoptimized sizes={hasPhones && screen.width < screen.height ? "(min-width: 1024px) 420px, (min-width: 601px) 45vw, 100vw" : "(min-width: 1360px) 970px, 100vw"} />
                           </a>}
                           <figcaption className={styles.caption}><h3>{screen.title}</h3><p>{screen.description}</p></figcaption>
                         </figure>

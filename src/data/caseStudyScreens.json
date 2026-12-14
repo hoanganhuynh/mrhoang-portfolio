@@ -188,5 +188,141 @@
       "width": 1440,
       "height": 900
     }
+  ],
+  "assure": [
+    {
+      "src": "/assets/projects/assure/redesign/home.webp",
+      "title": "Home — E-cards and what needs attention",
+      "description": "Both e-cards, the pending underwriting task, four shortcuts and the year's claims by status, with a switch between the employee and dependants.",
+      "width": 375,
+      "height": 926,
+      "top": 168,
+      "bottom": 85
+    },
+    {
+      "src": "/assets/projects/assure/redesign/claim-type.webp",
+      "title": "Submit claim — Choose the type",
+      "description": "The claim type comes first, because it decides which documents are needed.",
+      "width": 375,
+      "height": 812,
+      "top": 124,
+      "bottom": 85
+    },
+    {
+      "src": "/assets/projects/assure/redesign/hr-dashboard.webp",
+      "title": "HR portal — Work waiting",
+      "description": "Claims, guarantee letters, underwriting, premium, appointments and renewals, each with a quick view.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "src": "/assets/projects/assure/redesign/claim-scan.webp",
+      "title": "Submit claim — Details read from the receipt",
+      "description": "The clinic, date and amount are proposed, and the member decides whether to apply them.",
+      "width": 375,
+      "height": 812
+    },
+    {
+      "src": "/assets/projects/assure/redesign/claims.webp",
+      "title": "Claims — Reimbursement and cashless",
+      "description": "Each row shows the provider, the claimant, the amount and the current status.",
+      "width": 375,
+      "height": 812,
+      "top": 124,
+      "bottom": 85
+    },
+    {
+      "src": "/assets/projects/assure/redesign/member-claim.webp",
+      "title": "Member web — Inpatient claim",
+      "description": "An uploaded invoice fills the form; the note beside it says what belongs under Inpatient.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "src": "/assets/projects/assure/redesign/claim-detail.webp",
+      "title": "Claim detail — What is missing and what happens next",
+      "description": "A missing document is asked for on the claim itself, above the progress trail.",
+      "width": 375,
+      "height": 812,
+      "top": 124
+    },
+    {
+      "src": "/assets/projects/assure/redesign/benefits.webp",
+      "title": "Benefit summary",
+      "description": "Life and medical cover in separate tabs, per member, with pending sums visible.",
+      "width": 375,
+      "height": 812,
+      "top": 124,
+      "bottom": 68
+    },
+    {
+      "src": "/assets/projects/assure/redesign/members.webp",
+      "title": "HR portal — Member listing",
+      "description": "Employees and dependants with underwriting and coverage status.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "src": "/assets/projects/assure/redesign/analysis.webp",
+      "title": "HR portal — Claim analysis",
+      "description": "Paid claims by benefit type and provider, turnaround, diagnosis trend and loss ratio.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "src": "/assets/projects/assure/redesign/underwriting.webp",
+      "title": "Underwriting requirements",
+      "description": "Outstanding items open a form; submitted ones show they are under review.",
+      "width": 375,
+      "height": 812,
+      "top": 124
+    },
+    {
+      "src": "/assets/projects/assure/redesign/guarantee.webp",
+      "title": "Letter of Guarantee request",
+      "description": "Patient, admission date and participating hospital, with the hotline for urgent admissions.",
+      "width": 375,
+      "height": 812,
+      "top": 124,
+      "bottom": 68
+    },
+    {
+      "src": "/assets/projects/assure/redesign/billing.webp",
+      "title": "HR portal — Pay invoices",
+      "description": "Bills across subsidiaries are selected and totalled before confirming.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "src": "/assets/projects/assure/redesign/clinics.webp",
+      "title": "Clinic locator",
+      "description": "Panel clinics with distance and hours, filtered by type, proximity or favourites.",
+      "width": 375,
+      "height": 952,
+      "top": 124,
+      "bottom": 85
+    },
+    {
+      "src": "/assets/projects/assure/redesign/ecard.webp",
+      "title": "E-cards",
+      "description": "Outpatient and dental cards to show at a panel clinic.",
+      "width": 375,
+      "height": 812,
+      "top": 124
+    },
+    {
+      "src": "/assets/projects/assure/redesign/plan.webp",
+      "title": "Group sales — Build a plan",
+      "description": "Cover is added product by product while the yearly estimate and GST stay in view.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "src": "/assets/projects/assure/redesign/application.webp",
+      "title": "Group sales — Application",
+      "description": "Saved, signed and paid as three visible steps, beside the premium payable.",
+      "width": 1440,
+      "height": 900
+    }
   ]
 }
