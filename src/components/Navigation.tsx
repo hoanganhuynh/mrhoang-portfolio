@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
@@ -124,7 +123,7 @@ export default function Navigation({ mode }: NavigationProps) {
         }`}
       >
         <div className="mx-auto max-w-[1360px] px-6 md:px-10 lg:px-14">
-          <div className={`flex items-center justify-between rounded-full border px-4 py-2.5 transition-all duration-500 gap-6 ${
+          <div className={`flex items-center justify-end xl:justify-between rounded-full border px-4 py-2.5 transition-all duration-500 gap-6 ${
             mode === "academic"
               ? "border-line bg-bg/80 shadow-[0_4px_24px_rgba(0,0,0,0.06)] backdrop-blur-[28px]"
               : isScrolled
@@ -132,47 +131,21 @@ export default function Navigation({ mode }: NavigationProps) {
                 : "border-transparent bg-transparent shadow-none backdrop-blur-0"
           }`}>
 
-            {/* Logo + Desktop nav items grouped */}
-            <div className="flex items-center gap-6">
-              <a
-                href={isProfilePage ? "#top" : "/hoang.nguyen/business"}
-                onClick={(e) => {
-                  e.preventDefault();
-                  if (!isProfilePage) {
-                    router.push("/hoang.nguyen/business");
-                    return;
-                  }
-                  window.scrollTo({ top: 0, behavior: "smooth" });
-                }}
-                className="relative z-10 flex items-center shrink-0"
-              >
-                <Image
-                  src="/assets/logo.svg"
-                  alt="Williens logo"
-                  width={124}
-                  height={34}
-                  priority
-                  className="h-8 w-auto"
-                />
-              </a>
-
-              <div className="hidden xl:flex items-center gap-1 rounded-full px-1.5 py-1.5 transition-all duration-500">
-                {navItems.map((item) => (
-                  <button
-                    key={item.href}
-                    onClick={() => scrollTo(item.href)}
-                    className={`relative px-2.5 py-2 rounded-full font-mono text-[13px] tracking-[0.02em] uppercase transition-all duration-300 ${
-                      activeSection === item.href.slice(1)
-                        ? "text-gold"
-                        : "text-text-muted hover:text-text-primary"
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                ))}
-              </div>
+            <div className="hidden xl:flex items-center gap-1 rounded-full px-1.5 py-1.5 transition-all duration-500">
+              {navItems.map((item) => (
+                <button
+                  key={item.href}
+                  onClick={() => scrollTo(item.href)}
+                  className={`relative px-2.5 py-2 rounded-full font-mono text-[13px] tracking-[0.02em] uppercase transition-all duration-300 ${
+                    activeSection === item.href.slice(1)
+                      ? "text-gold"
+                      : "text-text-muted hover:text-text-primary"
+                  }`}
+                >
+                  {item.label}
+                </button>
+              ))}
             </div>
-
 
             {/* Desktop right side: call button */}
             <div className="hidden xl:flex items-center gap-3">

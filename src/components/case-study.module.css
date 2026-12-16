@@ -93,6 +93,7 @@
 .portraitGallery { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
 .portraitGallery .screen:not(.landscape) { width: 100%; max-width: 375px; justify-self: center; }
 .screen { min-width: 0; margin: 0; }
+.screen[id^="oscar-"] { scroll-margin-top: 100px; }
 .landscape { grid-column: 1 / -1; }
 .macbook { padding: 0 5%; }
 /* 16:10 display; taller screens scroll inside it */

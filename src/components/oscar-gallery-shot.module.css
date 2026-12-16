@@ -1,0 +1,50 @@
+.laptop {
+  position: relative;
+  align-self: center;
+  justify-self: center;
+  width: 90%;
+  max-width: 1040px;
+  margin-bottom: 8px;
+  padding: 7px 7px 8px;
+  border: 1px solid #53616a;
+  border-radius: 14px 14px 6px 6px;
+  background: #151b20;
+  box-shadow: 0 22px 35px -18px #28394592;
+  transform: rotate(-.4deg) scale(.97);
+  transition: transform .65s cubic-bezier(.22,.75,.19,1);
+}
+[data-beat="1"] > div > .laptop { transform: none; }
+.laptop::after {
+  content: "";
+  position: absolute;
+  inset: auto -3.4% -6px;
+  height: 7px;
+  border-radius: 1px 1px 10px 10px;
+  background: linear-gradient(#a1aab2, #646d75 52%, #3b424a);
+}
+.screen { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 7px 7px 1px 1px; background: #f1f6f5; }
+.camera {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(var(--pan-x, 0%), var(--pan-y, 0%), 0) scale(var(--zoom, 1));
+  transform-origin: top left;
+  transition: transform .46s cubic-bezier(.22,.76,.2,1);
+}
+.screen iframe {
+  display: block;
+  width: 1440px;
+  height: 900px;
+  max-width: none;
+  border: 0;
+  transform: scale(var(--screen-scale, .6));
+  transform-origin: top left;
+  pointer-events: none;
+}
+@container (max-width: 500px) {
+  .laptop { width: 94%; padding: 4px 4px 5px; border-radius: 8px 8px 3px 3px; }
+  .laptop::after { bottom: -3px; height: 4px; }
+  .screen { border-radius: 3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .laptop, .camera { transform: none; transition: none; }
+}

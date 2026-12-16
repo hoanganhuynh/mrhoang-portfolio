@@ -9,6 +9,9 @@ import CaseStudyNarrative, { type NarrativeNode } from "@/components/CaseStudyNa
 import Navigation from "@/components/Navigation";
 import CaseStudySystem from "@/components/CaseStudySystem";
 import PhoneFrame from "@/components/PhoneFrame";
+import OscarDemo from "@/components/OscarDemo";
+import OscarGalleryShot from "@/components/OscarGalleryShot";
+import { getOscarShot } from "@/data/oscar-shots";
 import styles from "@/components/case-study.module.css";
 
 type CaseSlug = keyof typeof content;
@@ -37,15 +40,19 @@ export default async function ProjectCaseStudy({ params }: Params) {
     <div className={styles.page}>
       <Navigation mode="business" />
       <main id="main-content">
-        <div className={styles.hero}>
-          <p className={styles.eyebrow}>Product design · Case study</p>
-          <h1>{project.name}</h1>
-          <p className={styles.summary}>{project.description}</p>
-          <div className={styles.meta}><span>{project.category}</span><span>{project.role}</span></div>
-        </div>
-        <div className={styles.heroPreview}>
-          <Image src={project.thumbnail!} alt={`${project.name} cover`} width={1920} height={1080} sizes="(min-width: 1360px) 1236px, 100vw" priority unoptimized />
-        </div>
+        {slug === "source-to-pay" ? <OscarDemo /> : (
+          <>
+            <div className={styles.hero}>
+              <p className={styles.eyebrow}>Product design · Case study</p>
+              <h1>{project.name}</h1>
+              <p className={styles.summary}>{project.description}</p>
+              <div className={styles.meta}><span>{project.category}</span><span>{project.role}</span></div>
+            </div>
+            <div className={styles.heroPreview}>
+              <Image src={project.thumbnail!} alt={`${project.name} cover`} width={1920} height={1080} sizes="(min-width: 1360px) 1236px, 100vw" priority unoptimized />
+            </div>
+          </>
+        )}
         <div className={styles.layout}>
           <nav className={styles.toc} aria-label={`${project.name} case study contents`}>
             <div className={styles.tocHeader}>
@@ -61,14 +68,17 @@ export default async function ProjectCaseStudy({ params }: Params) {
                   <>
                     <h2 className={styles.galleryHeading}>Redesigned interface screens</h2>
                     <div className={`${styles.gallery} ${hasPhones ? styles.portraitGallery : ""}`}>
-                      {gallery.map((screen) => (
-                        <figure className={`${styles.screen} ${screen.width > screen.height ? styles.landscape : ""}`} key={screen.src}>
-                          {screen.width === 375 ? <PhoneFrame screen={screen} /> : <div className={styles.macbook}><a className={styles.macbookScreen} href={screen.src} target="_blank" rel="noopener noreferrer" aria-label={`Open ${screen.title} at full size`}>
-                            <Image src={screen.src} alt={screen.title} width={screen.width} height={screen.height} unoptimized sizes={hasPhones && screen.width < screen.height ? "(min-width: 1024px) 420px, (min-width: 601px) 45vw, 100vw" : "(min-width: 1360px) 970px, 100vw"} />
-                          </a></div>}
-                          <figcaption className={styles.caption}><h3>{screen.title}</h3><p>{screen.description}</p></figcaption>
-                        </figure>
-                      ))}
+                      {gallery.map((screen) => {
+                        const shot = slug === "source-to-pay" ? getOscarShot(screen.src) : undefined;
+                        return (
+                          <figure id={shot?.id} className={`${styles.screen} ${screen.width > screen.height ? styles.landscape : ""}`} key={screen.src}>
+                            {shot ? <OscarGalleryShot kind={shot.kind} title={screen.title} summary={shot.caption} /> : screen.width === 375 ? <PhoneFrame screen={screen} /> : <div className={styles.macbook}><a className={styles.macbookScreen} href={screen.src} target="_blank" rel="noopener noreferrer" aria-label={`Open ${screen.title} at full size`}>
+                              <Image src={screen.src} alt={screen.title} width={screen.width} height={screen.height} unoptimized sizes={hasPhones && screen.width < screen.height ? "(min-width: 1024px) 420px, (min-width: 601px) 45vw, 100vw" : "(min-width: 1360px) 970px, 100vw"} />
+                            </a></div>}
+                            <figcaption className={styles.caption}><h3>{screen.title}</h3><p>{shot?.caption ?? screen.description}</p></figcaption>
+                          </figure>
+                        );
+                      })}
                     </div>
                   </>
                 )}

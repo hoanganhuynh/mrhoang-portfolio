@@ -26,7 +26,7 @@ const williensSpace = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://cv.williens.space"),
+  metadataBase: new URL("https://hoangnlb.cv"),
   title: "Williens Hoang Nguyen — Digital Product Consultant",
   description:
     "PhD Psychology and Digital Product Consultant. Designing UIUX systems, product journeys, and digital experiences shaped by human behavior.",
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     description:
       "PhD Psychology and Digital Product Consultant designing UIUX systems and product experiences.",
     type: "website",
-    url: "https://cv.williens.space",
+    url: "https://hoangnlb.cv",
   },
 };
 
